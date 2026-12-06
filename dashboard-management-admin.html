@@ -649,27 +649,27 @@ input[type="file"].hidden-file{position:absolute;inset:0;opacity:0;cursor:pointe
       <div class="section" id="sec-sales">
         <div class="sales-hero">
           <div class="sales-big" style="grid-column:span 1;">
-            <div class="lbl">Total revenue (USD)</div>
-            <div class="amount">$<span id="sales-total">0</span></div>
+            <div class="lbl">Total revenue (GHS)</div>
+            <div class="amount">GH₵ <span id="sales-total">0</span></div>
             <div class="sub">from requests marked Done</div>
           </div>
           <div class="stat-card">
             <div class="stat-icon" style="background:var(--green-bg);">🎮</div>
             <div class="lbl">Demo sales</div>
             <div class="val" id="sales-demo-count">—</div>
-            <div class="sub"><span class="am" id="sales-demo-val">$0</span></div>
+            <div class="sub"><span class="am" id="sales-demo-val">GH₵ 0</span></div>
           </div>
           <div class="stat-card">
             <div class="stat-icon" style="background:var(--amber-bg);">📥</div>
             <div class="lbl">Project sales</div>
             <div class="val" id="sales-project-count">—</div>
-            <div class="sub"><span class="am" id="sales-project-val">$0</span></div>
+            <div class="sub"><span class="am" id="sales-project-val">GH₵ 0</span></div>
           </div>
         </div>
 
         <div class="charts-row">
           <div class="chart-card">
-            <h3>Revenue by category (USD)</h3>
+            <h3>Revenue by category (GHS)</h3>
             <div class="chart-wrap"><canvas id="chartSalesCat"></canvas></div>
           </div>
           <div class="chart-card">
@@ -689,11 +689,11 @@ input[type="file"].hidden-file{position:absolute;inset:0;opacity:0;cursor:pointe
             </div>
           </div>
           <table>
-            <thead><tr><th>Type</th><th>Client</th><th>Item</th><th>Amount (USD)</th><th>Completed on</th></tr></thead>
+            <thead><tr><th>Type</th><th>Client</th><th>Item</th><th>Amount (GHS)</th><th>Completed on</th></tr></thead>
             <tbody id="salesTableBody"><tr><td colspan="5" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr></tbody>
           </table>
           <div style="padding:14px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--slate);">
-            Total shown: <strong id="salesTotalShown">$0</strong>
+            Total shown: <strong id="salesTotalShown">GH₵ 0</strong>
           </div>
         </div>
       </div>
@@ -954,8 +954,8 @@ input[type="file"].hidden-file{position:absolute;inset:0;opacity:0;cursor:pointe
       <div class="modal-field"><label>Update status</label><select id="rd-status"><option value="new">New</option><option value="pending">Pending</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select></div>
 
       <div class="modal-field" id="rd-sale-amount-wrap" style="display:none;">
-        <label>Sale amount (USD) — counted in Sales</label>
-        <input type="number" id="rd-sale-amount" min="0" step="0.01" placeholder="e.g. 150">
+        <label>Sale amount (GHS) — counted in Sales</label>
+        <input type="number" id="rd-sale-amount" min="0" step="0.01" placeholder="e.g. 1500">
         <p style="font-size:12px;color:var(--slate);margin-top:6px;">Marking this request <strong>Done</strong> adds this amount to your Sales total.</p>
       </div>
     </div>
@@ -1304,7 +1304,7 @@ async function loadOverview(){
 
     document.getElementById('ov-demos').textContent=allDemos.length;
     document.getElementById('ov-avail').textContent=allDemos.filter(d=>!d.status||d.status==='available').length;
-    document.getElementById('ov-sales').textContent='$'+fmtUSD(salesTotal);
+    document.getElementById('ov-sales').textContent='GH₵ '+fmtGHS(salesTotal);
     document.getElementById('ov-claimed').textContent=completed.length;
     document.getElementById('ov-reqs').textContent=allRequests.length;
     document.getElementById('ov-reqs-new').textContent=newReqs;
@@ -1314,7 +1314,7 @@ async function loadOverview(){
     document.getElementById('requestsBadge').textContent=newReqs;
     document.getElementById('demosBadge').textContent=allDemos.length;
     document.getElementById('maintBadge').textContent=maintCount;
-    document.getElementById('salesBadge').textContent='$'+fmtUSD(salesTotal);
+    document.getElementById('salesBadge').textContent='GH₵ '+fmtGHS(salesTotal);
 
     // Overview charts
     buildOverviewCharts(allDemos,completed);
@@ -1349,21 +1349,21 @@ function buildOverviewCharts(demos,completed){
     options:{plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:12}}},cutout:'65%',responsive:true,maintainAspectRatio:false}
   });
 
-  // Sales bar chart — completed requests by month, in USD
+  // Sales bar chart — completed requests by month, in GHS
   const months={};
   completed.forEach(r=>{
     const ts = r.completedAt||r.createdAt;
     if(!ts)return;
     const dt=ts.toDate?ts.toDate():new Date(ts);
     const key=dt.toLocaleDateString('en-GB',{month:'short',year:'2-digit'});
-    months[key]=(months[key]||0)+(parseFloat(r.saleAmountUSD)||0);
+    months[key]=(months[key]||0)+getSaleAmountGHS(r);
   });
   const mKeys=Object.keys(months).slice(-8);
   if(chartSalesMain) chartSalesMain.destroy();
   chartSalesMain=new Chart(document.getElementById('chartSales'),{
     type:'bar',
-    data:{labels:mKeys.length?mKeys:['No data'],datasets:[{label:'USD',data:mKeys.length?mKeys.map(k=>months[k]):[0],backgroundColor:'rgba(37,99,235,.75)',borderRadius:6}]},
-    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v.toLocaleString()}}},responsive:true,maintainAspectRatio:false}
+    data:{labels:mKeys.length?mKeys:['No data'],datasets:[{label:'GHS',data:mKeys.length?mKeys.map(k=>months[k]):[0],backgroundColor:'rgba(37,99,235,.75)',borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'GH₵ '+v.toLocaleString()}}},responsive:true,maintainAspectRatio:false}
   });
 }
 
@@ -1569,7 +1569,8 @@ let reqDemoPage=1, reqProjectPage=1;
 async function loadRequests(){
   try{
     const snap=await db.collection('requests').orderBy('createdAt','desc').get();
-    allRequests=snap.docs.map(d=>({id:d.id,...d.data()}));
+    await migrateLegacySalesToGHS(snap.docs);
+    allRequests=snap.docs.map(d=>({id:d.id,...d.data(),...(d.data().saleAmountGHS==null && d.data().saleAmountUSD!=null ? {saleAmountGHS:Math.round(Number(d.data().saleAmountUSD)*USD_TO_GHS_RATE*100)/100} : {})}));
     refreshRequestBadges();
     filterReqsDemo();
     filterReqsProject();
@@ -1663,9 +1664,9 @@ function renderReqsProject(){
 
 // Best-guess starting sale amount so the admin isn't typing from scratch
 function guessSaleAmount(r){
-  if(r.saleAmountUSD!=null) return r.saleAmountUSD;
+  if(r.saleAmountGHS!=null || r.saleAmountUSD!=null) return getSaleAmountGHS(r);
   if(isDemoRequest(r)) return r.demoPrice||0;
-  const match = (r.plan||'').match(/\$([\d,]+(?:\.\d+)?)/);
+  const match = (r.plan||'').match(/(?:GHS|GH₵|\$)\s*([\d,]+(?:\.\d+)?)/i);
   return match ? parseFloat(match[1].replace(/,/g,'')) : 0;
 }
 
@@ -1703,7 +1704,7 @@ function openReqDetail(id){
     const st=document.getElementById('rd-status').value;
     const update={status:st};
     if(st==='done'){
-      update.saleAmountUSD = parseFloat(document.getElementById('rd-sale-amount').value)||0;
+      update.saleAmountGHS = parseFloat(document.getElementById('rd-sale-amount').value)||0;
       update.completedAt = firebase.firestore.FieldValue.serverTimestamp();
     }
     await db.collection('requests').doc(id).update(update);
@@ -1740,16 +1741,37 @@ document.getElementById('reqFilterProject').addEventListener('change',filterReqs
 // Sales are now driven entirely by requests marked "Done" (both demo
 // requests and project requests), each carrying a saleAmountUSD set when
 // the admin marks it done. Demos/projects themselves no longer drive sales.
-function fmtUSD(n){
-  const num=parseFloat(n)||0;
-  return num.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+const USD_TO_GHS_RATE = 11.82; // Bank of Ghana interbank selling rate, 5 Dec 2026
+
+function getSaleAmountGHS(r){
+  if(r.saleAmountGHS!==undefined && r.saleAmountGHS!==null) return parseFloat(r.saleAmountGHS)||0;
+  return Math.round((parseFloat(r.saleAmountUSD)||0)*USD_TO_GHS_RATE*100)/100;
+}
+
+async function migrateLegacySalesToGHS(docs){
+  const legacy=docs.filter(d=>{
+    const data=d.data();
+    return data.saleAmountGHS==null && data.saleAmountUSD!=null && Number.isFinite(Number(data.saleAmountUSD));
+  });
+  for(let i=0;i<legacy.length;i+=450){
+    const batch=db.batch();
+    legacy.slice(i,i+450).forEach(d=>{
+      const usd=Number(d.data().saleAmountUSD);
+      batch.update(d.ref,{
+        saleAmountGHS:Math.round(usd*USD_TO_GHS_RATE*100)/100,
+        saleCurrencyConversionRate:USD_TO_GHS_RATE,
+        saleCurrencyConversionDate:'2026-12-05'
+      });
+    });
+    await batch.commit();
+  }
 }
 
 function getCompletedSales(){
   const completed = allRequests.filter(r=>r.status==='done');
   const demoSales = completed.filter(isDemoRequest);
   const projectSales = completed.filter(r=>!isDemoRequest(r));
-  const sum = arr=>arr.reduce((s,r)=>s+(parseFloat(r.saleAmountUSD)||0),0);
+  const sum = arr=>arr.reduce((s,r)=>s+getSaleAmountGHS(r),0);
   return {
     completed, demoSales, projectSales,
     total: sum(completed), demoTotal: sum(demoSales), projectTotal: sum(projectSales)
@@ -1759,16 +1781,16 @@ function getCompletedSales(){
 async function loadSales(){
   const {completed, demoSales, projectSales, total, demoTotal, projectTotal} = getCompletedSales();
 
-  document.getElementById('sales-total').textContent=fmtUSD(total);
+  document.getElementById('sales-total').textContent=fmtGHS(total);
   document.getElementById('sales-demo-count').textContent=demoSales.length;
-  document.getElementById('sales-demo-val').textContent='$'+fmtUSD(demoTotal);
+  document.getElementById('sales-demo-val').textContent='GH₵ '+fmtGHS(demoTotal);
   document.getElementById('sales-project-count').textContent=projectSales.length;
-  document.getElementById('sales-project-val').textContent='$'+fmtUSD(projectTotal);
+  document.getElementById('sales-project-val').textContent='GH₵ '+fmtGHS(projectTotal);
 
   const q=document.getElementById('salesSearch')?.value.toLowerCase()||'';
   const filtered=completed.filter(r=>!q||(r.name||'').toLowerCase().includes(q)||(r.demoName||'').toLowerCase().includes(q)||(r.plan||'').toLowerCase().includes(q));
-  const filteredTotal=filtered.reduce((s,r)=>s+(parseFloat(r.saleAmountUSD)||0),0);
-  document.getElementById('salesTotalShown').textContent='$'+fmtUSD(filteredTotal);
+  const filteredTotal=filtered.reduce((s,r)=>s+getSaleAmountGHS(r),0);
+  document.getElementById('salesTotalShown').textContent='GH₵ '+fmtGHS(filteredTotal);
 
   // name, email, demoName, demoId/demoFirestoreId, plan all originate from
   // public request forms — escaped before use, same as the requests tables.
@@ -1783,7 +1805,7 @@ async function loadSales(){
       <td>${isDemo?'🎮 Demo':'📥 Project'}</td>
       <td><strong>${escapeHtml(r.name||'—')}</strong><br><span style="font-size:12px;color:var(--slate);">${escapeHtml(r.email||'')}</span></td>
       <td style="font-size:13px;color:var(--slate);">${item}</td>
-      <td><strong style="color:var(--green);">$${fmtUSD(r.saleAmountUSD)}</strong></td>
+      <td><strong style="color:var(--green);">GH₵ ${fmtGHS(getSaleAmountGHS(r))}</strong></td>
       <td style="font-size:13px;color:var(--slate);">${fmtDate(completedDate)}</td>
     </tr>`;
   }).join('');
@@ -1798,7 +1820,7 @@ function buildSalesCharts(){
   const catMap={};
   completed.forEach(r=>{
     const c = isDemoRequest(r) ? (r.demoCategory||'Other') : (r.plan||'Other').replace(/-/g,' ');
-    catMap[c]=(catMap[c]||0)+(parseFloat(r.saleAmountUSD)||0);
+    catMap[c]=(catMap[c]||0)+getSaleAmountGHS(r);
   });
   const catKeys=Object.keys(catMap);
   if(chartSalesCat)chartSalesCat.destroy();
