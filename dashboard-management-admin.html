@@ -1741,7 +1741,7 @@ document.getElementById('reqFilterProject').addEventListener('change',filterReqs
 // Sales are now driven entirely by requests marked "Done" (both demo
 // requests and project requests), each carrying a saleAmountUSD set when
 // the admin marks it done. Demos/projects themselves no longer drive sales.
-const USD_TO_GHS_RATE = 11.82; // Bank of Ghana interbank selling rate, 5 Dec 2026
+const USD_TO_GHS_RATE = 11.81; // Bank of Ghana interbank selling rate, 3 Dec 2026
 
 function getSaleAmountGHS(r){
   if(r.saleAmountGHS!==undefined && r.saleAmountGHS!==null) return parseFloat(r.saleAmountGHS)||0;
@@ -1760,7 +1760,7 @@ async function migrateLegacySalesToGHS(docs){
       batch.update(d.ref,{
         saleAmountGHS:Math.round(usd*USD_TO_GHS_RATE*100)/100,
         saleCurrencyConversionRate:USD_TO_GHS_RATE,
-        saleCurrencyConversionDate:'2026-12-05'
+        saleCurrencyConversionDate:'2026-12-03'
       });
     });
     await batch.commit();
@@ -1826,7 +1826,7 @@ function buildSalesCharts(){
   if(chartSalesCat)chartSalesCat.destroy();
   chartSalesCat=new Chart(document.getElementById('chartSalesCat'),{
     type:'bar',
-    data:{labels:catKeys.length?catKeys:['No data'],datasets:[{label:'USD',data:catKeys.length?catKeys.map(k=>catMap[k]):[0],backgroundColor:'rgba(22,163,74,.7)',borderRadius:6}]},
+    data:{labels:catKeys.length?catKeys:['No data'],datasets:[{label:'GHS',data:catKeys.length?catKeys.map(k=>catMap[k]):[0],backgroundColor:'rgba(22,163,74,.7)',borderRadius:6}]},
     options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v.toLocaleString()}}},responsive:true,maintainAspectRatio:false}
   });
 
