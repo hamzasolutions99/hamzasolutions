@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Projects — Hamza Solutions</title>
+<meta name="description" content="Explore Hamza Solutions' client projects and portfolio, featuring custom websites, web applications, and digital solutions built for businesses and organizations.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" type="image/png" sizes="32x32" href="images/Hamza Solutions LOgo.png">
+<style>
+  :root {
+  /* Colors */
+  --navy: #0a1628;
+  --navy-2: #0f2138;
+  --blue: #2563eb;
+  --blue-light: #5b9dff;
+  --cyan: #38bdf8;
+
+  --white: #ffffff;
+  --ice: #f3f7ff;
+  --ink: #0f1b2d;
+  --slate: #5c6b85;
+  --line: #e3eaf7;
+
+
+  /* Typography */
+  --display: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+
+
+  /* Project Components */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 4px 12px rgba(10, 22, 40, 0.06);
+  --shadow-md: 0 12px 30px rgba(10, 22, 40, 0.1);
+
+  --container: 1200px;
+}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--body);color:var(--ink);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  img,svg{display:block;}
+  a{color:inherit;}
+  ::selection{background:var(--blue); color:#fff;}
+  .container{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+  /* NAV — matches index.html */
+  header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:16px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;align-items:center;flex-shrink:0;text-decoration:none;}
+  .logo .logo-icon{height:38px;width:auto;border-radius:7px;flex-shrink:0;}
+  .back-link{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--slate);text-decoration:none;transition:color .2s ease;}
+  .back-link:hover{color:var(--blue);}
+
+  /* HERO */
+  .page-hero{padding:64px 0 48px;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;position:relative;overflow:hidden;}
+  .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 800px 500px at 90% -10%,rgba(56,189,248,.28),transparent 60%);pointer-events:none;}
+  .page-hero .container{position:relative;z-index:1;}
+  .tag{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);display:inline-block;margin-bottom:16px;font-weight:500;}
+  .page-hero h1{font-family:var(--display);font-size:clamp(30px,4.2vw,46px);font-weight:700;letter-spacing:-0.02em;margin-bottom:14px;}
+  .page-hero p{color:#aebcd6;font-size:16px;max-width:520px;line-height:1.7;}
+
+  /* GRID SECTION */
+  .projects-section{background:var(--ice);padding:64px 0 100px;min-height:50vh;}
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+  .filter-chip{font-family:var(--body);font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--slate);cursor:pointer;transition:all .2s ease;}
+  .filter-chip:hover{border-color:rgba(37,99,235,.4);color:var(--blue);}
+  .filter-chip.active{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .proj-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease;display:flex;flex-direction:column;}
+  .proj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px -18px rgba(15,27,45,.18);}
+  .proj-thumb{height:170px;background:linear-gradient(135deg,#1d3b66,#0e2138);position:relative;overflow:hidden;}
+  .proj-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s ease;}
+  .proj-card:hover .proj-thumb img{transform:scale(1.05);}
+  .proj-body{padding:24px;display:flex;flex-direction:column;flex:1;}
+  .proj-meta{font-family:var(--mono);font-size:11.5px;color:var(--blue);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase;}
+  .proj-body h3{font-family:var(--display);font-size:18px;font-weight:600;margin-bottom:10px;}
+  .proj-body p{color:var(--slate);font-size:14px;line-height:1.65;flex:1;margin-bottom:16px;}
+  .proj-link{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:14px;font-weight:600;text-decoration:none;}
+  .proj-link span{transition:transform .25s ease;}
+  .proj-link:hover span{transform:translateX(4px);}
+
+  .empty-state, .error-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--slate);font-size:15px;}
+  .error-state .retry-btn{margin-top:14px;display:inline-block;font-family:var(--body);font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;}
+  .error-state .retry-btn:hover{border-color:rgba(37,99,235,.4);}
+
+  /* FOOTER — matches index.html */
+  footer{background:var(--navy);color:#fff;padding:56px 0 26px;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:#6e80a4;padding-top:0;}
+  .footer-brand-line{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+  .footer-brand-line img{height:32px;border-radius:6px;}
+  .footer-brand-line span{font-family:var(--display);font-weight:700;color:#fff;font-size:15px;}
+
+  @media (max-width:900px){
+    .proj-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:600px){
+    .proj-grid{grid-template-columns:1fr;}
+    .page-hero{padding:48px 0 36px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="index" class="logo">
+        <img src="images/Hamza Solutions LOgo.png" alt="Hamza Solutions" class="logo-icon">
+      </a>
+      <a href="index" class="back-link">← Back to home</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="tag">Portfolio</span>
+    <h1>Everything we've built</h1>
+    <p>Every project we've shipped, in one place — including the ones featured on our homepage.</p>
+  </div>
+</section>
+
+<section class="projects-section">
+  <div class="container">
+    <div class="filter-row" id="filterRow" style="display:none;"></div>
+    <div class="proj-grid" id="projGrid">
+      <div class="empty-state">Loading projects…</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand-line">
+      <img src="images/hamza-solutions-logo.png" alt="">
+      <span>Hamza Solutions</span>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hamza Solutions. All rights reserved.</span>
+      <span>Designed &amp; built in-house.</span>
+    </div>
+  </div>
+</footer>
+
+<!--
+  =========================================================
+  FIREBASE
+  =========================================================
+  This page reads published projects directly from Firestore,
+  client-side, with no login required. Two things MUST be set
+  up in the Firebase console before this page will work live:
+
+  1. COMPOSITE INDEX
+     The query below filters on `status` and orders by
+     `createdAt`, which requires a composite index. Without it,
+     every visitor sees the error state below.
+     Firestore console → Firestore Database → Indexes → Composite
+     → Collection: projects
+       Fields: status (Ascending), createdAt (Descending)
+     (Easiest path: open this page live once, open devtools
+     console, and Firestore will print a direct link that
+     creates the exact index needed.)
+
+  2. SECURITY RULES
+     Firestore must explicitly allow public, unauthenticated
+     reads of published projects, e.g.:
+       match /projects/{id} {
+         allow read: if resource.data.status == "published";
+         allow write: if false; // writes happen from your admin dashboard only
+       }
+     Test this in an incognito window before launch — a
+     permission-denied error looks identical to a missing
+     index from the visitor's side (both show the error state).
+  =========================================================
+-->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCeJ5vTukY18IPn25rgt_nxy28695Ge6KU",
+  authDomain: "hamza-solutions-21363.firebaseapp.com",
+  projectId: "hamza-solutions-21363",
+  storageBucket: "hamza-solutions-21363.firebasestorage.app",
+  messagingSenderId: "595940347579",
+  appId: "1:595940347579:web:dcacaed710ffa4ece4e39e",
+  measurementId: "G-GTK0J7XXZX"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const projGrid = document.getElementById('projGrid');
+const filterRow = document.getElementById('filterRow');
+let allProjects = [];
+let activeCat = 'All';
+
+function escapeHtml(str){
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[s]));
+}
+
+function projCardHtml(p){
+  const thumb = p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">` : '';
+  return `
+    <div class="proj-card">
+      <div class="proj-thumb">${thumb}</div>
+      <div class="proj-body">
+        <div class="proj-meta">${escapeHtml((p.category || 'Project').toUpperCase())}</div>
+        <h3>${escapeHtml(p.name || 'Untitled project')}</h3>
+        <p>${escapeHtml(p.description || '')}</p>
+        ${p.url ? `<a class="proj-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">View project <span>→</span></a>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderGrid(){
+  const list = activeCat === 'All' ? allProjects : allProjects.filter(p => (p.category || 'Project') === activeCat);
+  if(!list.length){
+    projGrid.innerHTML = `<div class="empty-state">No projects in this category yet.</div>`;
+    return;
+  }
+  projGrid.innerHTML = list.map(projCardHtml).join('');
+}
+
+function renderFilters(){
+  const cats = ['All', ...new Set(allProjects.map(p => p.category).filter(Boolean))];
+  if(cats.length <= 2){ filterRow.style.display = 'none'; return; }
+  filterRow.style.display = 'flex';
+  filterRow.innerHTML = cats.map(c =>
+    `<button class="filter-chip${c === activeCat ? ' active' : ''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+  ).join('');
+  filterRow.querySelectorAll('.filter-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      filterRow.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b === btn));
+      renderGrid();
+    });
+  });
+}
+
+function renderError(){
+  projGrid.innerHTML = `
+    <div class="error-state">
+      Couldn't load projects right now. Please refresh.
+      <br>
+      <button class="retry-btn" id="retryBtn">Try again</button>
+    </div>`;
+  const retryBtn = document.getElementById('retryBtn');
+  if(retryBtn) retryBtn.addEventListener('click', loadAllProjects);
+}
+
+async function loadAllProjects(){
+  projGrid.innerHTML = `<div class="empty-state">Loading projects…</div>`;
+  try{
+    const snap = await db.collection('projects')
+      .where('status', '==', 'published')
+      .orderBy('createdAt', 'desc')
+      .get();
+
+    allProjects = snap.docs.map(d => d.data());
+
+    if(!allProjects.length){
+      projGrid.innerHTML = `<div class="empty-state">No published projects yet — check back soon.</div>`;
+      return;
+    }
+
+    renderFilters();
+    renderGrid();
+  }catch(e){
+    // Most common causes in production: missing composite index,
+    // or security rules blocking the read. See the comment block
+    // above the Firebase script tags for the fix.
+    console.error('Failed to load projects:', e);
+    renderError();
+  }
+}
+
+loadAllProjects();
+</script>
+
+</body>
+</html>

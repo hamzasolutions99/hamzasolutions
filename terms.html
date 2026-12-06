@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — Hamza Solutions</title>
+<meta name="description" content="Hamza Solutions Terms of Service — clear, fair terms covering our demo library, project process, payments, and client rights.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" type="image/png" sizes="32x32" href="images/Hamza Solutions LOgo.png">
+<style>
+:root {
+  /* Colors */
+  --navy: #0a1628;
+  --navy-2: #0f2138;
+  --blue: #2563eb;
+  --blue-light: #5b9dff;
+  --cyan: #38bdf8;
+
+  --white: #ffffff;
+  --ice: #f3f7ff;
+  --ink: #0f1b2d;
+  --slate: #5c6b85;
+  --line: #e3eaf7;
+
+  --green: #16a34a;
+
+
+  /* Typography */
+  --display: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+img{display:block;}
+
+/* ── HEADER ── */
+.site-header{background:var(--navy);padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:100;}
+.header-inner{max-width:1100px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo img{height:36px;border-radius:7px;}
+.logo span{font-family:var(--display);font-size:16px;font-weight:700;color:#fff;}
+.header-back{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;transition:all .25s;}
+.header-back:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff;}
+.header-back svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── HERO ── */
+.hero-strip{background:linear-gradient(160deg,var(--navy) 0%,#14304f 100%);padding:72px 0 60px;position:relative;overflow:hidden;}
+.hero-strip::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 70% 80% at 50% 50%,black 30%,transparent 80%);pointer-events:none;}
+.hero-strip-inner{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);padding:6px 14px;border-radius:999px;margin-bottom:20px;font-family:var(--mono);}
+.hero-strip h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px;}
+.hero-strip p{color:#9fb0cf;font-size:16px;line-height:1.7;max-width:540px;}
+.hero-meta{display:flex;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap;}
+.hero-meta span{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.5);}
+.hero-meta span svg{width:13px;height:13px;stroke:var(--cyan);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── LAYOUT ── */
+.page-wrap{max-width:1100px;margin:0 auto;padding:64px 32px 100px;display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start;}
+
+/* ── TOC ── */
+.toc{position:sticky;top:80px;background:var(--ice);border:1px solid var(--line);border-radius:16px;padding:22px 20px;}
+.toc h3{font-family:var(--display);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-bottom:14px;}
+.toc ul{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.toc a{display:block;font-size:13px;color:var(--slate);padding:6px 10px;border-radius:8px;transition:all .2s;font-weight:500;line-height:1.4;}
+.toc a:hover{color:var(--blue);background:rgba(37,99,235,.07);}
+.toc a.active{color:var(--blue);background:rgba(37,99,235,.1);font-weight:600;}
+.toc-divider{height:1px;background:var(--line);margin:12px 0;}
+.toc .updated{font-size:11.5px;color:var(--slate);padding:0 10px;}
+
+/* ── PROSE ── */
+.prose{max-width:720px;}
+.prose-section{margin-bottom:52px;scroll-margin-top:28px;}
+.section-num{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:inline-block;margin-bottom:10px;}
+.prose-section h2{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px;line-height:1.25;}
+.prose-section p{color:var(--slate);font-size:15.5px;line-height:1.8;margin-bottom:14px;}
+.prose-section p:last-child{margin-bottom:0;}
+.prose-section a{color:var(--blue);font-weight:600;}
+.prose-section a:hover{text-decoration:underline;}
+.prose-section ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+.prose-section ul li{position:relative;padding-left:20px;color:var(--slate);font-size:15.5px;line-height:1.7;}
+.prose-section ul li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--blue),var(--cyan));transform:rotate(45deg);}
+.prose-section ul li strong{color:var(--ink);}
+
+/* ── CALLOUT BOXES ── */
+.info-box{background:rgba(37,99,235,.05);border:1px solid rgba(37,99,235,.18);border-left:3px solid var(--blue);border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--ink);line-height:1.7;}
+.info-box strong{color:var(--blue);}
+.warn-box{background:rgba(217,119,6,.06);border:1px solid rgba(217,119,6,.2);border-left:3px solid #d97706;border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--ink);line-height:1.7;}
+.success-box{background:rgba(22,163,74,.06);border:1px solid rgba(22,163,74,.2);border-left:3px solid var(--green);border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--ink);line-height:1.7;}
+.success-box strong{color:var(--green);}
+
+/* ── STEP LIST ── */
+.step-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin:18px 0;padding:0;}
+.step-list li{display:flex;align-items:flex-start;gap:14px;font-size:15px;color:var(--slate);line-height:1.7;}
+.step-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-size:12px;font-weight:700;font-family:var(--display);display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.step-list li strong{color:var(--ink);}
+
+/* ── TABLES ── */
+.data-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+.data-table th{background:var(--ice);border:1px solid var(--line);padding:10px 14px;text-align:left;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);}
+.data-table td{border:1px solid var(--line);padding:11px 14px;color:var(--slate);vertical-align:top;line-height:1.6;}
+.data-table tr:hover td{background:var(--ice);}
+.check{color:var(--green);font-weight:700;}
+.cross{color:#dc2626;font-weight:700;}
+
+/* ── QUICK LINKS ── */
+.quick-links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px;}
+.quick-link{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--ice);font-size:13px;font-weight:600;color:var(--slate);transition:all .2s;}
+.quick-link:hover{border-color:var(--blue);color:var(--blue);background:rgba(37,99,235,.06);}
+.quick-link svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── CONTACT CARD ── */
+.contact-card{background:linear-gradient(135deg,var(--navy),#14304f);border-radius:18px;padding:32px;color:#fff;margin-top:52px;}
+.contact-card h3{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:10px;}
+.contact-card p{color:#9fb0cf;font-size:14.5px;line-height:1.7;margin-bottom:22px;}
+.contact-card a.cta-link{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;transition:all .25s;box-shadow:0 8px 22px -8px rgba(37,99,235,.6);}
+.contact-card a.cta-link:hover{background:var(--blue-light);transform:translateY(-2px);}
+.contact-card .contact-detail{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.55);}
+.contact-card .contact-detail svg{width:15px;height:15px;stroke:var(--cyan);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:rgba(255,255,255,.4);}
+.site-footer a{color:rgba(255,255,255,.55);transition:color .2s;}
+.site-footer a:hover{color:var(--cyan);}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;}
+
+@media(max-width:860px){.page-wrap{grid-template-columns:1fr;gap:40px;}.toc{position:static;}}
+@media(max-width:560px){.page-wrap{padding:40px 20px 80px;}.hero-strip{padding:50px 0 44px;}.header-inner,.hero-strip-inner{padding:0 20px;}.site-footer{padding:20px;}.data-table{display:block;overflow-x:auto;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index" class="logo">
+      <img src="images/Hamza Solutions LOgo.png" alt="Hamza Solutions" onerror="this.style.display='none'">
+      <span>Hamza Solutions</span>
+    </a>
+    <a href="index" class="header-back">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to site
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <div class="hero-strip-inner">
+    <div class="hero-tag">Legal</div>
+    <h1>Terms of Service</h1>
+    <p>Clear, fair terms that protect both you and us. Please read before submitting a request or starting a project — by engaging our services you agree to these terms.</p>
+    <div class="hero-meta">
+      <span>
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Last updated: July 2026
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Effective immediately
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="page-wrap">
+
+  <!-- TOC -->
+  <aside>
+    <div class="toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#agreement">Agreement</a></li>
+        <li><a href="#services">Our services</a></li>
+        <li><a href="#demo-library">Demo library</a></li>
+        <li><a href="#project-process">Project process</a></li>
+        <li><a href="#payments">Payments</a></li>
+        <li><a href="#revisions">Revisions</a></li>
+        <li><a href="#delivery">Delivery &amp; timelines</a></li>
+        <li><a href="#ownership">Ownership &amp; IP</a></li>
+        <li><a href="#cancellation">Cancellation &amp; refunds</a></li>
+        <li><a href="#conduct">Client conduct</a></li>
+        <li><a href="#liability">Liability</a></li>
+        <li><a href="#changes">Changes to terms</a></li>
+        <li><a href="#contact">Contact us</a></li>
+      </ul>
+      <div class="toc-divider"></div>
+      <p class="updated">Updated July 2026</p>
+    </div>
+  </aside>
+
+  <!-- PROSE -->
+  <main class="prose">
+
+    <div class="quick-links">
+      <a href="#demo-library" class="quick-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Demo Library
+      </a>
+      <a href="#payments" class="quick-link">
+        <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Payments
+      </a>
+      <a href="#revisions" class="quick-link">
+        <svg viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+        Revisions
+      </a>
+      <a href="#cancellation" class="quick-link">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        Cancellation
+      </a>
+      <a href="#ownership" class="quick-link">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Ownership
+      </a>
+    </div>
+
+    <!-- 01 -->
+    <div class="prose-section" id="agreement">
+      <span class="section-num">01 — Agreement</span>
+      <h2>Accepting these terms</h2>
+      <p>By submitting a demo request, filling in a project request form, making a payment, or engaging Hamza Solutions in any capacity, you confirm that you have read, understood, and agreed to these Terms of Service.</p>
+      <p>These terms form a binding agreement between you ("the Client") and Hamza Solutions ("we", "us", "our") for all web design, web development, demo library, and related digital services we provide.</p>
+      <div class="info-box">
+        <strong>Plain-English summary:</strong> These are fair, clear rules to make sure every project runs smoothly for both sides. If anything here is unclear before you start, just ask — we're happy to explain.
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="prose-section" id="services">
+      <span class="section-num">02 — Our services</span>
+      <h2>What we provide</h2>
+      <p>Hamza Solutions provides the following digital services:</p>
+      <ul>
+        <li><strong>Demo Library</strong> — a catalogue of reusable website templates that clients can request and receive as a customised copy built for their business.</li>
+        <li><strong>Website development</strong> — business sites, landing pages, and portfolio websites built to your requirements.</li>
+        <li><strong>E-commerce stores</strong> — online shops with product pages, cart, checkout, and payment integration.</li>
+        <li><strong>Tournament management systems</strong> — fixtures, standings, live scores, and match management platforms.</li>
+        <li><strong>Custom software</strong> — school systems, community tools, dashboards, and business management platforms.</li>
+        <li><strong>Website maintenance</strong> — ongoing content updates, bug fixes, performance monitoring, and improvements.</li>
+      </ul>
+      <p>All services are delivered remotely. We do not provide in-person services. Communication is conducted primarily via email and WhatsApp.</p>
+    </div>
+
+    <!-- 03 — NEW DEMO LIBRARY SECTION -->
+    <div class="prose-section" id="demo-library">
+      <span class="section-num">03 — Demo library</span>
+      <h2>How the Demo Library works</h2>
+      <p>The Hamza Solutions Demo Library is a catalogue of reusable website templates. Each demo is a template that can be sold to an unlimited number of clients — it is not an exclusive product.</p>
+
+      <div class="info-box">
+        <strong>Key principle:</strong> When you request a demo, you are requesting a customised copy of that template to be built for your specific business — branding, content, and configuration. You are not purchasing exclusive ownership of the demo itself. The original demo always remains available to other clients unless we choose to archive or retire it.
+      </div>
+
+      <p>Every demo has a permanent <strong>Demo ID</strong> (e.g. <code>jyQjUtPKB3QOcYdvgvGaOT8knDx1</code>). This ID identifies the template and never changes, regardless of how many clients have requested it.</p>
+
+      <p><strong>The request workflow is:</strong></p>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>Browse</strong> — explore the Demo Library and find a template that suits your business.</div></li>
+        <li><span class="step-num">2</span><div><strong>Request</strong> — submit a request with your business name, customisation brief, and contact details. </div></li>
+        <li><span class="step-num">3</span><div><strong>Review &amp; quote</strong> — we review your request and contact you within 24 hours with a confirmed price and timeline.</div></li>
+        <li><span class="step-num">4</span><div><strong>Payment</strong> — once agreed, a deposit is required before build work begins.</div></li>
+        <li><span class="step-num">5</span><div><strong>Build</strong> — we customise the template for your business and deliver your finished site.</div></li>
+      </ol>
+
+      <div class="warn-box">
+        Submitting a demo request does not guarantee availability at any particular price or timeline. All requests are reviewed individually and confirmed by Hamza Solutions before any commitment is made.
+      </div>
+
+      <p>Demos shown in the library may display a starting price. This is a guide price only. The final price for your customised copy depends on your specific requirements, content volume, integrations, and any additional features requested.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>What you receive</th><th>Included</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A fully customised copy of the template, branded for your business</td><td class="check">✓ Yes</td></tr>
+          <tr><td>Your own domain, hosting setup guidance</td><td class="check">✓ Yes</td></tr>
+          <tr><td>Agreed revisions (see Section 06)</td><td class="check">✓ Yes</td></tr>
+          <tr><td>Exclusive ownership of the demo template itself</td><td class="cross">✗ No</td></tr>
+          <tr><td>The right to resell or sublicense the template</td><td class="cross">✗ No</td></tr>
+          <tr><td>Access to source code of templates not part of your delivery</td><td class="cross">✗ No</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 04 -->
+    <div class="prose-section" id="project-process">
+      <span class="section-num">04 — Project process</span>
+      <h2>How a custom project works</h2>
+      <p>For bespoke projects (outside the Demo Library), every engagement follows a clear four-stage process:</p>
+      <ol class="step-list">
+        <li><span class="step-num">1</span><div><strong>Discovery</strong> — you provide your project brief, goals, branding, and reference sites. The more detail you give here, the better the outcome.</div></li>
+        <li><span class="step-num">2</span><div><strong>Design</strong> — we design the structure and visual identity and share it for your approval before build begins.</div></li>
+        <li><span class="step-num">3</span><div><strong>Build</strong> — we develop your project using clean, modern code and share progress updates at key milestones.</div></li>
+        <li><span class="step-num">4</span><div><strong>Launch</strong> — we test across devices, hand over all files, and go live. Post-launch support is covered by your plan or a maintenance package.</div></li>
+      </ol>
+      <div class="warn-box">
+        Development does not begin until the project brief is finalised and the agreed deposit is received. Incomplete or unclear briefs will delay your timeline.
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="prose-section" id="payments">
+      <span class="section-num">05 — Payments</span>
+      <h2>Payment terms</h2>
+      <p>All prices are quoted in US Dollers (USD) unless otherwise agreed in writing. Payments are accepted via Paystack, bank transfer, or mobile money as arranged at the start of each project.</p>
+      <ul>
+        <li><strong>Deposit</strong> — a minimum 50% deposit is required before any design or development work begins. This deposit is non-refundable once work has started (see Section 09).</li>
+        <li><strong>Final payment</strong> — the remaining balance is due before the completed project is handed over or made live.</li>
+        <li><strong>Demo requests</strong> — no payment is collected at the point of submitting a demo request. Payment is only required after we have reviewed your request and you have agreed to our quote.</li>
+        <li><strong>Maintenance plans</strong> — billed monthly. Payment is due at the start of each billing cycle. Failure to pay within 7 days may result in the plan being paused.</li>
+        <li><strong>Late payments</strong> — projects will be paused if a payment deadline is missed by more than 7 days. You will be notified before any pause takes effect.</li>
+        <li><strong>Price changes</strong> — the agreed price is fixed for the current project. Prices advertised on the website may change for future projects.</li>
+      </ul>
+      <div class="info-box">
+        <strong>Scope changes after approval may affect the price.</strong> If you request features or pages not included in the original brief, we will provide a revised quote before proceeding. No extra work is carried out without your written agreement.
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="prose-section" id="revisions">
+      <span class="section-num">06 — Revisions</span>
+      <h2>Revisions and changes</h2>
+      <p>Each project includes a set number of revision rounds. A revision round means one consolidated set of feedback submitted at once — not multiple separate rounds of changes.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Project type</th><th>Revision rounds included</th><th>Extra rounds</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Demo Library — customised copy</strong></td><td>2 rounds</td><td>Quoted on request</td></tr>
+          <tr><td><strong>Starter website</strong></td><td>1 round</td><td>Quoted on request</td></tr>
+          <tr><td><strong>Professional / Business website</strong></td><td>2 rounds</td><td>Quoted on request</td></tr>
+          <tr><td><strong>Premium / E-commerce</strong></td><td>3 rounds</td><td>Quoted on request</td></tr>
+          <tr><td><strong>Custom software</strong></td><td>Agreed per project</td><td>Agreed per project</td></tr>
+        </tbody>
+      </table>
+
+      <p>Revisions are limited to the original agreed scope. Requests that constitute new features or a substantial redesign are treated as new work and quoted separately.</p>
+      <ul>
+        <li><strong>Counts as a revision</strong> — colour adjustments, text edits, layout tweaks, section reordering, and minor design refinements.</li>
+        <li><strong>Does not count as a revision</strong> — adding entirely new pages, changing the core concept, requesting a full redesign after approval, or adding features not in the original brief.</li>
+      </ul>
+    </div>
+
+    <!-- 07 -->
+    <div class="prose-section" id="delivery">
+      <span class="section-num">07 — Delivery &amp; timelines</span>
+      <h2>Delivery timelines</h2>
+      <p>Estimated delivery times are provided at the start of each project and depend on scope, complexity, and the timely supply of content by the client.</p>
+      <ul>
+        <li><strong>Demo Library customised copy</strong> — typically 5–14 business days depending on customisation scope.</li>
+        <li><strong>Landing pages &amp; basic sites</strong> — typically 3–7 business days.</li>
+        <li><strong>Professional &amp; business websites</strong> — typically 7–14 business days.</li>
+        <li><strong>E-commerce stores</strong> — typically 10–21 business days.</li>
+        <li><strong>Tournament systems</strong> — typically 5–10 business days depending on scope.</li>
+        <li><strong>Custom software</strong> — timeline agreed individually at project start.</li>
+      </ul>
+      <div class="warn-box">
+        Timelines assume all required content (text, images, logos, branding, product data) is provided promptly by the client. Delays in supplying content will extend delivery timelines accordingly. Hamza Solutions is not liable for delays caused by late client responses.
+      </div>
+      <p>If a delay occurs on our side, we will notify you as soon as possible with a revised estimate.</p>
+    </div>
+
+    <!-- 08 -->
+    <div class="prose-section" id="ownership">
+      <span class="section-num">08 — Ownership &amp; IP</span>
+      <h2>Intellectual property and ownership</h2>
+      <p>Once a project is fully paid for, ownership of the final deliverables transfers to you. This includes:</p>
+      <ul>
+        <li>All HTML, CSS, and JavaScript files written specifically for your project.</li>
+        <li>Custom graphics and design assets created specifically for your brand.</li>
+        <li>Database structures and configurations built for your project.</li>
+      </ul>
+      <p>The following are <strong>not</strong> included in the handover:</p>
+      <ul>
+        <li><strong>The underlying demo template</strong> — for Demo Library projects, the base template remains the property of Hamza Solutions and continues to be available to other clients.</li>
+        <li><strong>Third-party assets</strong> — fonts, stock images, icons, or libraries licensed from third parties remain subject to their own terms.</li>
+        <li><strong>Our internal frameworks</strong> — proprietary code, templates, or build processes used internally remain the property of Hamza Solutions.</li>
+      </ul>
+      <div class="success-box">
+        <strong>Portfolio use:</strong> We reserve the right to display your completed project in our public portfolio and on our website as an example of our work, unless you request in writing before project completion that we do not. Demo IDs of delivered projects may be listed as "sold" in our internal records but no client-identifiable information is ever made public without your consent.
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="prose-section" id="cancellation">
+      <span class="section-num">09 — Cancellation &amp; refunds</span>
+      <h2>Cancellation and refund policy</h2>
+      <p>We understand circumstances change. Here is how cancellations and refunds are handled at each stage:</p>
+      <ul>
+        <li><strong>Demo request (before quote accepted)</strong> — you may withdraw a demo request at any time before accepting our quote. No payment has been made at this stage so no refund is applicable.</li>
+        <li><strong>After quote accepted but before work begins</strong> — if you cancel after paying a deposit but before any design or development work has started, your full deposit will be refunded within 7 business days.</li>
+        <li><strong>After work has started</strong> — if you cancel after design or development work has begun, the deposit is non-refundable. You will receive all completed work up to the point of cancellation.</li>
+        <li><strong>After project delivery</strong> — no refunds are issued once a project has been completed and delivered. If you are unhappy with the result, we will address it within the agreed revision rounds.</li>
+        <li><strong>Maintenance plans</strong> — you may cancel at any time. No refund is issued for the current billing month; cancellation takes effect from the next billing cycle.</li>
+      </ul>
+      <div class="warn-box">
+        We reserve the right to cancel a project and issue a partial or full refund at our discretion if a client becomes unresponsive for more than 21 consecutive days, or if the project scope becomes unworkable due to unreasonable demands or significant changes in requirements after approval.
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="prose-section" id="conduct">
+      <span class="section-num">10 — Client conduct</span>
+      <h2>Client responsibilities</h2>
+      <p>A successful project is a collaboration. As a client, you agree to:</p>
+      <ul>
+        <li><strong>Provide accurate information</strong> — all content, branding materials, and requirements provided must be accurate, complete, and either owned by you or properly licensed.</li>
+        <li><strong>Respond promptly</strong> — timely feedback keeps your project on schedule. We allow up to 7 business days for responses before a project is placed on hold.</li>
+        <li><strong>Legal compliance</strong> — you are responsible for ensuring your website content and business activities comply with all applicable laws, including copyright, consumer protection, and data protection regulations.</li>
+        <li><strong>Accurate demo requests</strong> — when submitting a demo request, ensure the information you provide is genuine. Fraudulent or misleading requests may be refused and reported.</li>
+        <li><strong>Respectful communication</strong> — all communication must remain professional and respectful. We reserve the right to end the working relationship if communication becomes abusive or unreasonable, with any refunds assessed based on work completed.</li>
+        <li><strong>No illegal use</strong> — you may not use our services to build platforms that promote illegal activities, hate speech, fraud, or any content that violates the rights of others.</li>
+      </ul>
+    </div>
+
+    <!-- 11 -->
+    <div class="prose-section" id="liability">
+      <span class="section-num">11 — Liability</span>
+      <h2>Limitation of liability</h2>
+      <p>Hamza Solutions will always deliver our best work and stand behind it. However, our liability is limited as follows:</p>
+      <ul>
+        <li>Our total liability for any claim arising from our services will not exceed the total amount you paid for the project in question.</li>
+        <li>We are not liable for any loss of revenue, loss of business, or indirect damages arising from the use or performance of a delivered project.</li>
+        <li>We are not responsible for downtime, data loss, or security issues caused by third-party hosting providers, Firebase, Cloudinary, or any other external service.</li>
+        <li>We are not liable for issues arising from changes made to a delivered project by you or a third party after handover.</li>
+        <li>We are not responsible for the performance of third-party integrations (payment gateways, analytics, APIs) that form part of a delivered project.</li>
+      </ul>
+      <p>We do not guarantee specific search engine rankings, traffic volumes, or business outcomes from a delivered project. Results depend on many factors outside our control.</p>
+    </div>
+
+    <!-- 12 -->
+    <div class="prose-section" id="changes">
+      <span class="section-num">12 — Changes to terms</span>
+      <h2>Changes to these terms</h2>
+      <p>We may update these Terms of Service from time to time as our services evolve. When we do:</p>
+      <ul>
+        <li>The "Last updated" date at the top of this page will be revised.</li>
+        <li>Significant changes will be communicated to active clients by email at least 7 days before taking effect.</li>
+        <li>Continued use of our services after updated terms are posted constitutes your acceptance.</li>
+      </ul>
+      <p>The terms in effect at the time a project begins govern that project for its entire duration.</p>
+    </div>
+
+    <!-- 13 -->
+    <div class="prose-section" id="contact">
+      <span class="section-num">13 — Contact us</span>
+      <h2>Questions about these terms</h2>
+      <p>If anything here is unclear, or you'd like to discuss something before starting a project or submitting a demo request, please get in touch. We're a small, direct team and will give you a straight answer.</p>
+    </div>
+
+    <!-- CONTACT CARD -->
+    <div class="contact-card">
+      <h3>Have a question before starting?</h3>
+      <p>Don't let a term hold you back. Reach out and we'll clarify anything — no pressure, no sales pitch, just a real answer.</p>
+      <a href="mailto:hamzasolutions99@gmail.com" class="cta-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        hamzasolutions99@gmail.com
+      </a>
+      <div class="contact-detail">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Hamza Solutions · Kumasi, Ghana
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span>© 2026 Hamza Solutions. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="index">Home</a>
+    <a href="privacy">Privacy Policy</a>
+    <a href="terms">Terms of Service</a>
+  </div>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('.prose-section[id]');
+const tocLinks  = document.querySelectorAll('.toc a');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      tocLinks.forEach(a=>a.classList.remove('active'));
+      const active=document.querySelector(`.toc a[href="#${e.target.id}"]`);
+      if(active)active.classList.add('active');
+    }
+  });
+},{threshold:0.35,rootMargin:'-8% 0px -60% 0px'});
+sections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

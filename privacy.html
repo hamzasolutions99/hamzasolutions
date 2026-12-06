@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Hamza Solutions</title>
+<meta name="description" content="Hamza Solutions Privacy Policy — how we collect, store, and protect your personal information.">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" type="image/png" sizes="32x32" href="images/Hamza Solutions LOgo.png">
+<style>
+:root {
+  /* Colors */
+  --navy: #0a1628;
+  --navy-2: #0f2138;
+  --blue: #2563eb;
+  --cyan: #38bdf8;
+
+  --white: #ffffff;
+  --ice: #f3f7ff;
+  --ink: #0f1b2d;
+  --slate: #5c6b85;
+  --line: #e3eaf7;
+
+  --green: #16a34a;
+    --max-width: 900px;
+  --radius: 12px;
+  --shadow: 0 8px 25px rgba(10,22,40,.08);
+
+  /* Typography */
+  --display: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+
+.policy-container {
+  max-width: var(--max-width);
+}
+
+.policy-card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+img{display:block;}
+
+/* ── HEADER ── */
+.site-header{background:var(--navy);padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);position:sticky;top:0;z-index:100;}
+.header-inner{max-width:1100px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo img{height:36px;border-radius:7px;}
+.logo span{font-family:var(--display);font-size:16px;font-weight:700;color:#fff;}
+.header-back{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;transition:all .25s;}
+.header-back:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff;}
+.header-back svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── HERO STRIP ── */
+.hero-strip{
+  background:linear-gradient(160deg,var(--navy) 0%,#14304f 100%);
+  padding:72px 0 60px;position:relative;overflow:hidden;
+}
+.hero-strip::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 70% 80% at 50% 50%,black 30%,transparent 80%);pointer-events:none;}
+.hero-strip-inner{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);padding:6px 14px;border-radius:999px;margin-bottom:20px;font-family:var(--mono);}
+.hero-strip h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px;}
+.hero-strip p{color:#9fb0cf;font-size:16px;line-height:1.7;max-width:540px;}
+.hero-meta{display:flex;align-items:center;gap:20px;margin-top:28px;flex-wrap:wrap;}
+.hero-meta span{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.5);font-family:var(--mono);font-size:12px;}
+.hero-meta span svg{width:13px;height:13px;stroke:var(--cyan);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── LAYOUT ── */
+.page-wrap{max-width:1100px;margin:0 auto;padding:64px 32px 100px;display:grid;grid-template-columns:220px 1fr;gap:60px;align-items:start;}
+
+/* ── TOC ── */
+.toc{position:sticky;top:80px;background:var(--ice);border:1px solid var(--line);border-radius:16px;padding:22px 20px;}
+.toc h3{font-family:var(--display);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-bottom:14px;}
+.toc ul{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.toc a{display:block;font-size:13px;color:var(--slate);padding:6px 10px;border-radius:8px;transition:all .2s;font-weight:500;}
+.toc a:hover{color:var(--blue);background:rgba(37,99,235,.07);}
+.toc a.active{color:var(--blue);background:rgba(37,99,235,.1);font-weight:600;}
+.toc-divider{height:1px;background:var(--line);margin:12px 0;}
+.toc .updated{font-size:11.5px;color:var(--slate);padding:0 10px;}
+
+/* ── PROSE ── */
+.prose{max-width:720px;}
+.prose-section{margin-bottom:52px;scroll-margin-top:28px;}
+.section-num{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:inline-block;margin-bottom:10px;}
+.prose-section h2{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px;line-height:1.25;}
+.prose-section p{color:var(--slate);font-size:15.5px;line-height:1.8;margin-bottom:14px;}
+.prose-section p:last-child{margin-bottom:0;}
+.prose-section a{color:var(--blue);font-weight:600;}
+.prose-section a:hover{text-decoration:underline;}
+.prose-section ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+.prose-section ul li{position:relative;padding-left:20px;color:var(--slate);font-size:15.5px;line-height:1.7;}
+.prose-section ul li::before{content:'';position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--blue),var(--cyan));transform:rotate(45deg);}
+.prose-section ul li strong{color:var(--ink);}
+
+/* ── CALLOUT BOXES ── */
+.info-box{background:rgba(37,99,235,.05);border:1px solid rgba(37,99,235,.18);border-left:3px solid var(--blue);border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--ink);line-height:1.7;}
+.info-box strong{color:var(--blue);}
+.green-box{background:rgba(22,163,74,.05);border:1px solid rgba(22,163,74,.18);border-left:3px solid var(--green);border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--ink);line-height:1.7;}
+.green-box strong{color:var(--green);}
+.warn-box{background:rgba(217,119,6,.06);border:1px solid rgba(217,119,6,.2);border-left:3px solid #d97706;border-radius:10px;padding:16px 18px;margin:18px 0;font-size:14.5px;color:var(--ink);line-height:1.7;}
+
+/* ── TABLES ── */
+.data-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+.data-table th{background:var(--ice);border:1px solid var(--line);padding:10px 14px;text-align:left;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);}
+.data-table td{border:1px solid var(--line);padding:11px 14px;color:var(--slate);vertical-align:top;line-height:1.6;}
+.data-table tr:hover td{background:var(--ice);}
+
+/* ── THIRD PARTY CHIPS ── */
+.tp-list{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+.tp-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--ice);border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;color:var(--ink);}
+.tp-chip span{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.tp-chip .c-google{background:#4285f4;}
+.tp-chip .c-cloudinary{background:#3448c5;}
+.tp-chip .c-paystack{background:#00c3f7;}
+
+/* ── CONTACT CARD ── */
+.contact-card{background:linear-gradient(135deg,var(--navy),#14304f);border-radius:18px;padding:32px;color:#fff;margin-top:52px;}
+.contact-card h3{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:10px;}
+.contact-card p{color:#9fb0cf;font-size:14.5px;line-height:1.7;margin-bottom:22px;}
+.contact-card a.cta-link{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:600;transition:all .25s;box-shadow:0 8px 22px -8px rgba(37,99,235,.6);}
+.contact-card a.cta-link:hover{background:#5b9dff;transform:translateY(-2px);}
+.contact-card .contact-detail{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;color:rgba(255,255,255,.55);}
+.contact-card .contact-detail svg{width:15px;height:15px;stroke:var(--cyan);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+/* ── FOOTER ── */
+.site-footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.06);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:rgba(255,255,255,.4);}
+.site-footer a{color:rgba(255,255,255,.55);transition:color .2s;}
+.site-footer a:hover{color:var(--cyan);}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap;}
+
+@media(max-width:860px){.page-wrap{grid-template-columns:1fr;gap:40px;}.toc{position:static;}}
+@media(max-width:560px){.page-wrap{padding:40px 20px 80px;}.hero-strip{padding:50px 0 44px;}.header-inner{padding:0 20px;}.site-footer{padding:20px;}}
+
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index" class="logo">
+      <img src="images/Hamza Solutions LOgo.png" alt="Hamza Solutions" onerror="this.style.display='none'">
+      <span>Hamza Solutions</span>
+    </a>
+    <a href="index" class="header-back">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to site
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <div class="hero-strip-inner">
+    <div class="hero-tag">Legal</div>
+    <h1>Privacy Policy</h1>
+    <p>We believe in clear, honest communication — including how we handle your personal data. No legal jargon, no surprises.</p>
+    <div class="hero-meta">
+      <span>
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Last updated: July 2026
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Effective immediately
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="page-wrap">
+
+  <!-- TOC -->
+  <aside>
+    <div class="toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#collect">Information we collect</a></li>
+        <li><a href="#demos">Demo library &amp; requests</a></li>
+        <li><a href="#use">How we use it</a></li>
+        <li><a href="#storage">Storage &amp; security</a></li>
+        <li><a href="#third-party">Third-party services</a></li>
+        <li><a href="#sharing">Sharing your data</a></li>
+        <li><a href="#cookies">Cookies</a></li>
+        <li><a href="#rights">Your rights</a></li>
+        <li><a href="#minors">Minors</a></li>
+        <li><a href="#changes">Policy changes</a></li>
+        <li><a href="#contact">Contact us</a></li>
+      </ul>
+      <div class="toc-divider"></div>
+      <p class="updated">Updated July 2026</p>
+    </div>
+  </aside>
+
+  <!-- PROSE -->
+  <main class="prose">
+
+    <!-- 01 -->
+    <div class="prose-section" id="overview">
+      <span class="section-num">01 — Overview</span>
+      <h2>What this policy covers</h2>
+      <p>This Privacy Policy explains what personal information Hamza Solutions collects across all of its online services — the main website, the Demo Library, the Projects portfolio, and the client account system — why we collect it, how it is stored, and what rights you have over it.</p>
+      <p>Hamza Solutions is a digital product studio based in Kumasi, Ghana. We build websites, web apps, and e-commerce solutions. When you browse our site, submit a demo request, create an account, or commission a project, you share certain information with us. We take that responsibility seriously.</p>
+      <div class="info-box">
+        <strong>Plain-English summary:</strong> We only collect what we need to deliver the work you hire us for. We do not sell your data, we do not spam you, and we do not share your information with advertisers — ever.
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="prose-section" id="collect">
+      <span class="section-num">02 — Information we collect</span>
+      <h2>What information we collect</h2>
+      <p>We collect information in three ways: information you give us directly, information collected automatically when you use the site, and limited information passed to us by third-party services we rely on.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Type</th><th>What we collect</th><th>When</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Account data</strong></td>
+            <td>Email address, display name, profile photo URL, sign-in provider (Google or email/password), account creation date</td>
+            <td>When you create an account or sign in with Google</td>
+          </tr>
+          <tr>
+            <td><strong>Demo request data</strong></td>
+            <td>Name, email, phone number, business name, demo ID requested, customisation brief, reference ID</td>
+            <td>When you submit a demo request via the Demo Library</td>
+          </tr>
+          <tr>
+            <td><strong>Project enquiry data</strong></td>
+            <td>Name, email, chosen plan, project brief, budget range</td>
+            <td>When you submit a project request form</td>
+          </tr>
+          <tr>
+            <td><strong>Client data</strong></td>
+            <td>Name, email, phone, company, website URL, purchase details</td>
+            <td>When a client relationship is created internally by our admin team</td>
+          </tr>
+          <tr>
+            <td><strong>Uploaded images</strong></td>
+            <td>Project and demo thumbnail images</td>
+            <td>When our admin team uploads images for demos or portfolio projects</td>
+          </tr>
+          <tr>
+            <td><strong>Usage data</strong></td>
+            <td>Pages visited, time on site, browser type, device type, IP address (anonymised)</td>
+            <td>Automatically when you browse the site</td>
+          </tr>
+          <tr>
+            <td><strong>Communications</strong></td>
+            <td>Messages sent via email or WhatsApp</td>
+            <td>When you contact us directly</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>We do <strong>not</strong> collect or store payment card details. Any payments are processed directly through third-party providers (Paystack or Stripe) under their own privacy policies.</p>
+    </div>
+
+    <!-- 03 -->
+    <div class="prose-section" id="demos">
+      <span class="section-num">03 — Demo library &amp; requests</span>
+      <h2>How the Demo Library works</h2>
+      <p>The Hamza Solutions Demo Library is a catalogue of reusable website templates. Each demo is identified by a permanent <strong>Demo ID</strong> (e.g. jyQjUtPKB3QOcYdvgvGaOT8knDx1). These IDs identify the template itself — not any individual client — and never change.</p>
+      <div class="green-box">
+        <strong>Important:</strong> Submitting a demo request does not give you exclusive ownership of a demo. You are requesting a customised copy of that template to be built for your business. The original demo always remains available to other clients.
+      </div>
+      <p>When you submit a request through the Demo Library we record:</p>
+      <ul>
+        <li>Your name, email, phone number, and business name</li>
+        <li>The Demo ID and demo name you requested</li>
+        <li>The date and time of submission</li>
+      </ul>
+      <p>This request data is stored in our private Firestore database and is only accessible to Hamza Solutions administrators. It is used solely to review your request, contact you, confirm payment, and deliver your project.</p>
+      <p>We also maintain an internal <strong>timesSold counter</strong> on each demo to track how many clients have requested it. This counter is a number only — it contains no personal information.</p>
+    </div>
+
+    <!-- 04 -->
+    <div class="prose-section" id="use">
+      <span class="section-num">04 — How we use it</span>
+      <h2>How we use your information</h2>
+      <p>We use the information we collect for legitimate business purposes only:</p>
+      <ul>
+        <li><strong>To deliver your project</strong> — your brief and contact details allow us to understand what you need and to communicate with you throughout the build.</li>
+        <li><strong>To manage your account</strong> — your email and display name allow you to sign in and track your requests.</li>
+        <li><strong>To respond to demo and project requests</strong> — we use your submitted details to review, quote, and proceed with your request.</li>
+        <li><strong>To send project updates</strong> — we may contact you by email or WhatsApp with status updates on an active project or request.</li>
+        <li><strong>To maintain client records</strong> — we keep internal records of client purchases and maintenance agreements so we can manage ongoing support.</li>
+        <li><strong>To display portfolio work</strong> — with client permission, completed projects may be shown in our public Projects portfolio.</li>
+        <li><strong>To improve the site</strong> — anonymised usage data helps us understand which pages are useful and where improvements are needed.</li>
+        <li><strong>To meet legal obligations</strong> — we may retain certain records for accounting or legal compliance.</li>
+      </ul>
+      <div class="warn-box">
+        We will never use your contact details to send unsolicited marketing messages. If we ever introduce a newsletter, you will need to actively opt in.
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="prose-section" id="storage">
+      <span class="section-num">05 — Storage &amp; security</span>
+      <h2>How we store and protect your data</h2>
+      <p>Your data is stored across two primary platforms:</p>
+      <ul>
+        <li><strong>Google Firebase (Firestore &amp; Firebase Authentication)</strong> — all account data, demo requests, project records, and client information are stored here on Google Cloud infrastructure with industry-standard encryption at rest and in transit.</li>
+        <li><strong>Cloudinary</strong> — images uploaded for demos and portfolio projects (thumbnails, screenshots) are stored on Cloudinary's CDN. These images are business assets only and do not contain personal client data.</li>
+      </ul>
+      <ul>
+        <li>All data is transmitted over HTTPS/TLS.</li>
+        <li>Firebase Authentication handles passwords — we never store raw passwords.</li>
+        <li>Access to the admin dashboard is restricted to authorised Hamza Solutions personnel only and is protected by Firebase Authentication.</li>
+        <li>Firestore security rules prevent unauthorised reads or writes to any collection.</li>
+        <li>Cloudinary uploads use unsigned presets scoped to the <code>hamza-solutions</code> folder only.</li>
+      </ul>
+      <p>We retain your data for as long as it is needed to deliver your project and for a reasonable period afterwards for support purposes. If you would like your data deleted sooner, see <a href="#rights">Your rights</a>.</p>
+    </div>
+
+    <!-- 06 -->
+    <div class="prose-section" id="third-party">
+      <span class="section-num">06 — Third-party services</span>
+      <h2>Third-party services we use</h2>
+      <p>Our website relies on the following third-party platforms. By using our site you acknowledge that these services may process limited data on our behalf.</p>
+
+      <div class="tp-list">
+        <span class="tp-chip"><span class="c-google"></span> Google Firebase</span>
+        <span class="tp-chip"><span class="c-cloudinary"></span> Cloudinary</span>
+        <span class="tp-chip"><span class="c-paystack"></span> Paystack</span>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr><th>Service</th><th>Purpose</th><th>Data involved</th><th>Privacy policy</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Firebase Auth</strong></td>
+            <td>Account creation and sign-in (email/password and Google)</td>
+            <td>Email, display name, UID, profile photo URL</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener" style="color:var(--blue);">firebase.google.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Cloud Firestore</strong></td>
+            <td>Database for requests, demos, projects, clients and users</td>
+            <td>All structured data described in Section 02</td>
+            <td><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener" style="color:var(--blue);">firebase.google.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Cloudinary</strong></td>
+            <td>Image hosting and CDN for demo and project thumbnails</td>
+            <td>Images only — no personal data</td>
+            <td><a href="https://cloudinary.com/privacy" target="_blank" rel="noopener" style="color:var(--blue);">cloudinary.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Google Fonts</strong></td>
+            <td>Web typography</td>
+            <td>IP address (standard web request)</td>
+            <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--blue);">policies.google.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Paystack</strong></td>
+            <td>Payment processing (when applicable)</td>
+            <td>Payment details — processed entirely by Paystack, not stored by us</td>
+            <td><a href="https://paystack.com/privacy" target="_blank" rel="noopener" style="color:var(--blue);">paystack.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 07 -->
+    <div class="prose-section" id="sharing">
+      <span class="section-num">07 — Sharing your data</span>
+      <h2>Who we share your data with</h2>
+      <p>We do not sell, rent, or trade your personal information to any third party. We may share limited data only in the following circumstances:</p>
+      <ul>
+        <li><strong>Service providers</strong> — the third-party platforms listed in Section 06 receive only the data needed for their specific function. They operate under their own privacy policies.</li>
+        <li><strong>Legal requirements</strong> — if we are required by law, court order, or a government authority in Ghana or internationally to disclose information, we will comply and will attempt to notify you in advance where permitted.</li>
+        <li><strong>Business transfer</strong> — if Hamza Solutions is ever acquired or merged, your data may transfer as part of that transaction. You will be notified before your data becomes subject to a different privacy policy.</li>
+      </ul>
+      <p>Outside those circumstances, your data stays with us.</p>
+    </div>
+
+    <!-- 08 -->
+    <div class="prose-section" id="cookies">
+      <span class="section-num">08 — Cookies</span>
+      <h2>Cookies and tracking</h2>
+      <p>We use a minimal set of cookies to keep the site functional:</p>
+      <ul>
+        <li><strong>Authentication cookies</strong> — set by Firebase Authentication to keep you signed in between sessions. These are essential and cannot be disabled without breaking sign-in functionality.</li>
+        <li><strong>Analytics cookies</strong> — if Firebase Analytics is active, anonymised data (pages visited, session duration, device type) may be collected. No personally identifiable information is included in analytics reports.</li>
+      </ul>
+      <p>You can disable cookies in your browser settings at any time. Disabling authentication cookies will prevent you from staying signed in to your account.</p>
+    </div>
+
+    <!-- 09 -->
+    <div class="prose-section" id="rights">
+      <span class="section-num">09 — Your rights</span>
+      <h2>Your rights over your data</h2>
+      <p>Regardless of where you are located, you have the following rights regarding your personal information held by Hamza Solutions:</p>
+      <ul>
+        <li><strong>Right to access</strong> — you can request a copy of all personal data we hold about you.</li>
+        <li><strong>Right to correction</strong> — if any information we hold is inaccurate or incomplete, you can ask us to correct it.</li>
+        <li><strong>Right to deletion</strong> — you can ask us to delete your personal data. We will do so within 14 days, except where we are legally required to retain it.</li>
+        <li><strong>Right to restriction</strong> — you can ask us to stop using your data while you dispute its accuracy or our lawful basis for processing it.</li>
+        <li><strong>Right to portability</strong> — you can request your data in a structured, machine-readable format (JSON).</li>
+        <li><strong>Right to withdraw consent</strong> — where we rely on your consent to process data, you can withdraw it at any time without affecting prior processing.</li>
+        <li><strong>Right to object</strong> — you can object to processing based on our legitimate interests at any time.</li>
+      </ul>
+      <div class="info-box">
+        <strong>To exercise any of these rights</strong>, email us at <strong>hamzasolutions99@gmail.com</strong> with the subject line <strong>"Data Request"</strong>. Please include your name and the email address associated with your account. We will respond within 7 business days.
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="prose-section" id="minors">
+      <span class="section-num">10 — Minors</span>
+      <h2>Children and minors</h2>
+      <p>Our services are intended for individuals aged 18 and over, or minors acting under the supervision and with the explicit consent of a parent or legal guardian.</p>
+      <p>We do not knowingly collect personal information from children under the age of 13. If you believe we have inadvertently collected such information, please contact us immediately at <a href="mailto:hamzasolutions99@gmail.com">hamzasolutions99@gmail.com</a> and we will delete it without delay.</p>
+    </div>
+
+    <!-- 11 -->
+    <div class="prose-section" id="changes">
+      <span class="section-num">11 — Policy changes</span>
+      <h2>Changes to this policy</h2>
+      <p>We may update this Privacy Policy as our services evolve or legal requirements change. When we do:</p>
+      <ul>
+        <li>The "Last updated" date at the top of this page will reflect the change.</li>
+        <li>If the changes are significant — for example, a new category of data collection or a new third-party service — we will notify registered users by email at least 7 days before the change takes effect.</li>
+        <li>Continued use of the site after the updated policy is posted constitutes your acceptance of the revised terms.</li>
+      </ul>
+      <p>We encourage you to review this page whenever you interact with our services to stay informed about how we protect your information.</p>
+    </div>
+
+    <!-- 12 -->
+    <div class="prose-section" id="contact">
+      <span class="section-num">12 — Contact us</span>
+      <h2>Questions about this policy</h2>
+      <p>If you have any questions, concerns, or requests related to this Privacy Policy or your personal data, please reach out. We are a small, direct team and will respond personally — no support tickets, no bots.</p>
+    </div>
+
+    <!-- CONTACT CARD -->
+    <div class="contact-card">
+      <h3>Get in touch</h3>
+      <p>Questions about your data or how we handle information? Email us directly — we respond personally within 7 business days.</p>
+      <a href="mailto:hamzasolutions99@gmail.com" class="cta-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        hamzasolutions99@gmail.com
+      </a>
+      <div class="contact-detail">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Hamza Solutions · Kumasi, Ghana
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <span>© 2026 Hamza Solutions. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="index.">Home</a>
+    <a href="terms">Terms of Service</a>
+    <a href="privacy">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+// Active TOC on scroll
+const sections = document.querySelectorAll('.prose-section[id]');
+const tocLinks  = document.querySelectorAll('.toc a');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      tocLinks.forEach(a=>a.classList.remove('active'));
+      const active=document.querySelector(`.toc a[href="#${e.target.id}"]`);
+      if(active)active.classList.add('active');
+    }
+  });
+},{threshold:0.35, rootMargin:'-8% 0px -60% 0px'});
+sections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

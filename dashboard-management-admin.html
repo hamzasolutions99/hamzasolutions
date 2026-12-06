@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Hamza Solutions</title>
+<link rel="stylesheet" href="fonts.css">
+<meta name="description" content="Hamza Solutions admin dashboard for managing projects, users, content, and platform operations.">
+<script src="chart.umd.min.js" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="images/Hamza Solutions LOgo.png">
+
+
+<style>
+
+:root {
+  /* ================= COLORS ================= */
+  --navy: #0a1628;
+  --navy-2: #0f2138;
+  --blue: #2563eb;
+  --blue-light: #5b9dff;
+  --cyan: #38bdf8;
+
+  --ice: #f3f7ff;
+  --white: #ffffff;
+  --ink: #0f1b2d;
+  --slate: #5c6b85;
+  --line: #e3eaf7;
+
+
+  /* ================= LAYOUT ================= */
+  --sidebar-w: 252px;
+  --header-h: 62px;
+
+
+  /* ================= TYPOGRAPHY ================= */
+  --display: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+
+
+  /* ================= STATUS COLORS ================= */
+  --green: #16a34a;
+  --green-bg: rgba(22, 163, 74, 0.1);
+
+  --red: #dc2626;
+  --red-bg: rgba(220, 38, 38, 0.1);
+
+  --amber: #d97706;
+  --amber-bg: rgba(217, 119, 6, 0.1);
+
+  --purple: #7c3aed;
+  --purple-bg: rgba(124, 58, 237, 0.1);
+
+  --teal: #0d9488;
+  --teal-bg: rgba(13, 148, 136, 0.1);
+}
+
+
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{font-family:var(--body);color:var(--ink);background:#f0f4fb;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{display:block;}a{color:inherit;text-decoration:none;}
+button{font-family:var(--body);cursor:pointer;}
+input,textarea,select{font-family:var(--body);}
+
+/* SHELL */
+#shell{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--navy);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;transition:transform .3s ease;overflow-y:auto;}
+.sidebar-logo{display:flex;align-items:center;gap:10px;padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.07);flex-shrink:0;}
+.sidebar-logo img{height:34px;border-radius:6px;flex-shrink:0;}
+.sidebar-logo span{font-family:var(--display);font-size:14px;font-weight:700;color:#fff;line-height:1.2;}
+.sidebar-logo small{display:block;font-size:10px;color:var(--cyan);font-family:var(--mono);letter-spacing:.1em;font-weight:400;}
+.sidebar-nav{flex:1;padding:18px 12px;display:flex;flex-direction:column;gap:2px;}
+.nav-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:14px 10px 6px;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:rgba(255,255,255,.65);font-size:13.5px;font-weight:500;cursor:pointer;transition:background .2s,color .2s;border:none;background:transparent;width:100%;text-align:left;position:relative;}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff;}
+.nav-item.active{background:rgba(37,99,235,.25);color:#fff;}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:60%;border-radius:0 3px 3px 0;background:var(--cyan);}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:.8;}
+.nav-item.active svg{opacity:1;}
+.nav-badge{margin-left:auto;background:var(--blue);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;font-family:var(--mono);}
+.nav-badge.amber{background:var(--amber);}
+.nav-badge.green{background:var(--green);}
+.sidebar-footer{padding:16px 12px;border-top:1px solid rgba(255,255,255,.07);flex-shrink:0;}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;}
+.sidebar-user .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.sidebar-user .info strong{display:block;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;}
+.sidebar-user .info span{font-size:11px;color:rgba(255,255,255,.4);}
+
+/* MAIN */
+.main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{height:var(--header-h);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:100;}
+.topbar-left h1{font-family:var(--display);font-size:19px;font-weight:700;color:var(--ink);}
+.topbar-left p{font-size:12.5px;color:var(--slate);margin-top:1px;}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.icon-btn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--slate);transition:all .2s;position:relative;cursor:pointer;}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue);}
+.icon-btn svg{width:17px;height:17px;}
+.hamburger{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;}
+.hamburger span{width:16px;height:2px;background:var(--ink);border-radius:2px;display:block;}
+
+/* CONTENT */
+.content{flex:1;padding:28px;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* STAT GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+.stat-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .25s,transform .25s;}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px -12px rgba(15,27,45,.15);}
+.stat-card .lbl{font-size:12.5px;font-weight:600;color:var(--slate);letter-spacing:.02em;}
+.stat-card .val{font-family:var(--display);font-size:32px;font-weight:700;color:var(--ink);line-height:1;}
+.stat-card .sub{font-size:12px;color:var(--slate);}
+.stat-card .sub .up{color:var(--green);font-weight:600;}
+.stat-card .sub .am{color:var(--amber);font-weight:600;}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:4px;}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px;}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:12px;}
+.card-head h2{font-family:var(--display);font-size:16px;font-weight:600;}
+.card-head .actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.search-box{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:#fff;transition:border-color .2s;}
+.search-box:focus-within{border-color:var(--blue);}
+.search-box svg{width:14px;height:14px;color:var(--slate);flex-shrink:0;}
+.search-box input{border:none;outline:none;font-size:13.5px;color:var(--ink);background:transparent;width:160px;}
+.filter-select{padding:7px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;color:var(--ink);background:#fff;outline:none;cursor:pointer;}
+.filter-select:focus{border-color:var(--blue);}
+.btn-sm{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;border:none;transition:all .2s;cursor:pointer;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:var(--blue-light);}
+.btn-ghost{background:var(--ice);color:var(--ink);border:1px solid var(--line);}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue);}
+.btn-danger{background:var(--red-bg);color:var(--red);border:1px solid rgba(220,38,38,.2);}
+.btn-danger:hover{background:rgba(220,38,38,.18);}
+.btn-sm svg{width:14px;height:14px;}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;}
+th{font-size:11.5px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.07em;padding:11px 18px;text-align:left;background:#fafbfe;border-bottom:1px solid var(--line);white-space:nowrap;}
+td{padding:13px 18px;font-size:13.5px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#fafbfe;}
+.tbl-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.tbl-btn{padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--slate);transition:all .2s;cursor:pointer;white-space:nowrap;}
+.tbl-btn:hover{border-color:var(--blue);color:var(--blue);}
+.tbl-btn.danger:hover{border-color:rgba(220,38,38,.4);color:var(--red);background:var(--red-bg);}
+.tbl-btn.amber{border-color:rgba(217,119,6,.3);color:var(--amber);background:var(--amber-bg);}
+.tbl-btn.purple{border-color:rgba(124,58,237,.3);color:var(--purple);background:var(--purple-bg);}
+.tbl-btn.red-soft{border-color:rgba(220,38,38,.3);color:var(--red);background:var(--red-bg);}
+.tbl-btn.teal{border-color:rgba(13,148,136,.3);color:var(--teal);background:var(--teal-bg);}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap;}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.badge-new{background:rgba(37,99,235,.1);color:var(--blue);}
+.badge-new::before{background:var(--blue);}
+.badge-pending{background:var(--amber-bg);color:var(--amber);}
+.badge-pending::before{background:var(--amber);}
+.badge-done{background:var(--green-bg);color:var(--green);}
+.badge-done::before{background:var(--green);}
+.badge-cancelled{background:var(--red-bg);color:var(--red);}
+.badge-cancelled::before{background:var(--red);}
+.badge-draft{background:var(--line);color:var(--slate);}
+.badge-draft::before{background:var(--slate);}
+.badge-published{background:var(--green-bg);color:var(--green);}
+.badge-published::before{background:var(--green);}
+.badge-available{background:var(--green-bg);color:var(--green);}
+.badge-available::before{background:var(--green);}
+.badge-negotiating{background:var(--amber-bg);color:var(--amber);}
+.badge-negotiating::before{background:var(--amber);}
+.badge-claimed{background:var(--red-bg);color:var(--red);}
+.badge-claimed::before{background:var(--red);}
+.badge-reserved{background:var(--purple-bg);color:var(--purple);}
+.badge-reserved::before{background:var(--purple);}
+.badge-active{background:var(--green-bg);color:var(--green);}
+.badge-active::before{background:var(--green);}
+.badge-inactive{background:var(--line);color:var(--slate);}
+.badge-inactive::before{background:var(--slate);}
+.badge-admin{background:rgba(37,99,235,.1);color:var(--blue);}
+.badge-admin::before{background:var(--blue);}
+.badge-maintenance{background:var(--teal-bg);color:var(--teal);}
+.badge-maintenance::before{background:var(--teal);}
+.badge-paused{background:var(--amber-bg);color:var(--amber);}
+.badge-paused::before{background:var(--amber);}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--slate);flex-wrap:wrap;gap:10px;}
+.page-btns{display:flex;gap:4px;}
+.page-btn{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--slate);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.page-btn:hover,.page-btn.active{border-color:var(--blue);color:var(--blue);background:rgba(37,99,235,.06);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(10,22,40,.55);display:none;align-items:center;justify-content:center;z-index:500;padding:20px;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:580px;box-shadow:0 30px 80px -20px rgba(0,0,0,.4);overflow:hidden;animation:modalIn .25s ease;max-height:90vh;overflow-y:auto;}
+.modal.wide{max-width:720px;}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:none;}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1;}
+.modal-head h3{font-family:var(--display);font-size:17px;font-weight:600;}
+.modal-close{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--slate);font-size:18px;transition:all .2s;}
+.modal-close:hover{background:var(--red-bg);color:var(--red);border-color:rgba(220,38,38,.3);}
+.modal-body{padding:24px;display:flex;flex-direction:column;gap:16px;}
+.modal-field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink);}
+.modal-field input,.modal-field textarea,.modal-field select{width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:14px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical;}
+.modal-field input:focus,.modal-field textarea:focus,.modal-field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.modal-field textarea{min-height:80px;}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.modal-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff;}
+
+/* STATUS PILLS */
+.status-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.status-pill{padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;border:1.5px solid transparent;cursor:pointer;transition:all .2s;}
+.status-pill[data-val="available"]{background:var(--green-bg);color:var(--green);border-color:rgba(22,163,74,.25);}
+.status-pill[data-val="negotiating"]{background:var(--amber-bg);color:var(--amber);border-color:rgba(217,119,6,.25);}
+.status-pill[data-val="claimed"]{background:var(--red-bg);color:var(--red);border-color:rgba(220,38,38,.25);}
+.status-pill[data-val="reserved"]{background:var(--purple-bg);color:var(--purple);border-color:rgba(124,58,237,.25);}
+.status-pill.selected{box-shadow:0 0 0 3px rgba(37,99,235,.3);outline:2px solid var(--blue);}
+
+/* PASTE ID BOX */
+.paste-id-box{background:var(--ice);border:1.5px dashed var(--line);border-radius:12px;padding:16px 18px;}
+.paste-id-box label{font-size:12px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:8px;}
+.paste-id-row{display:flex;gap:8px;}
+.paste-id-row input{flex:1;padding:9px 13px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;font-family:var(--mono);color:var(--ink);background:#fff;outline:none;transition:border-color .2s;}
+.paste-id-row input:focus{border-color:var(--blue);}
+.paste-id-row button{padding:9px 16px;background:var(--blue);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s;}
+.paste-id-row button:hover{background:var(--blue-light);}
+.paste-id-hint{font-size:12px;color:var(--slate);margin-top:6px;}
+
+/* DETAIL ROWS */
+.detail-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.detail-item label{font-size:11.5px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:4px;}
+.detail-item p{font-size:14px;color:var(--ink);}
+.detail-msg{background:var(--ice);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--ink);line-height:1.6;}
+
+/* CHARTS GRID */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px;}
+.chart-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;}
+.chart-card h3{font-family:var(--display);font-size:15px;font-weight:600;margin-bottom:16px;}
+.chart-wrap{position:relative;height:220px;}
+
+/* BAR CHART (css) */
+.bar-list{display:flex;flex-direction:column;gap:10px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-row .blbl{width:100px;color:var(--slate);flex-shrink:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bar-track{flex:1;height:8px;background:var(--ice);border-radius:999px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--cyan));}
+.bar-row .bval{width:40px;text-align:right;font-weight:600;color:var(--ink);font-size:12.5px;}
+
+/* ACTIVITY */
+.activity-list{display:flex;flex-direction:column;}
+.act-item{display:flex;align-items:flex-start;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line);}
+.act-item:last-child{border-bottom:none;}
+.act-dot{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;}
+.act-dot.blue{background:rgba(37,99,235,.1);}
+.act-dot.green{background:var(--green-bg);}
+.act-dot.amber{background:var(--amber-bg);}
+.act-dot.purple{background:var(--purple-bg);}
+.act-dot.teal{background:var(--teal-bg);}
+.act-dot.red{background:var(--red-bg);}
+.act-info{flex:1;}
+.act-info strong{font-size:13.5px;font-weight:600;display:block;margin-bottom:2px;}
+.act-info span{font-size:12.5px;color:var(--slate);}
+.act-time{font-size:12px;color:var(--slate);white-space:nowrap;font-family:var(--mono);}
+
+/* DEMO ID BADGE */
+.demo-id-badge{font-family:var(--mono);font-size:10.5px;background:rgba(37,99,235,.08);color:var(--blue);padding:2px 8px;border-radius:5px;border:1px solid rgba(37,99,235,.15);letter-spacing:.05em;}
+
+/* SALES SUMMARY */
+.sales-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+.sales-big{background:linear-gradient(135deg,#0a1628,#14304f);border-radius:16px;padding:26px 24px;color:#fff;}
+.sales-big .lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:8px;}
+.sales-big .amount{font-family:var(--display);font-size:38px;font-weight:700;line-height:1;}
+.sales-big .sub{font-size:13px;opacity:.6;margin-top:6px;}
+
+/* CLIENT MAINTENANCE INDICATORS */
+.maint-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;flex-shrink:0;}
+.maint-on{background:var(--teal);}
+.maint-off{background:var(--slate);}
+.maint-warn{background:var(--amber);}
+
+/* SECTION STRIP */
+.section-strip{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:16px;}
+.section-strip .ss-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.section-strip .ss-info h2{font-family:var(--display);font-size:16px;font-weight:700;}
+.section-strip .ss-info p{font-size:13px;color:var(--slate);margin-top:2px;}
+.req-tab{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--slate);font-size:13.5px;font-weight:600;cursor:pointer;transition:all .2s;}
+.req-tab:hover{border-color:var(--blue);color:var(--blue);}
+.req-tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+.req-tab .nav-badge{margin-left:2px;}
+
+/* USER AVATAR */
+.u-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;}
+.u-photo{width:34px;height:34px;border-radius:50%;object-fit:cover;flex-shrink:0;}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:9000;display:flex;flex-direction:column;gap:10px;}
+.toast{background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:13.5px;font-weight:500;box-shadow:0 10px 30px -8px rgba(10,22,40,.5);animation:toastIn .3s ease;display:flex;align-items:center;gap:10px;}
+.toast.success{background:var(--green);}
+.toast.error{background:var(--red);}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+/* CONFIRM */
+.confirm-overlay{position:fixed;inset:0;background:rgba(10,22,40,.55);display:none;align-items:center;justify-content:center;z-index:600;backdrop-filter:blur(4px);}
+.confirm-overlay.open{display:flex;}
+.confirm-box{background:#fff;border-radius:16px;padding:28px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 60px -16px rgba(0,0,0,.4);}
+.confirm-box .ci{font-size:36px;margin-bottom:12px;}
+.confirm-box h3{font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:8px;}
+.confirm-box p{color:var(--slate);font-size:13.5px;margin-bottom:22px;white-space:pre-line;text-align:left;}
+.confirm-box .btns{display:flex;gap:10px;justify-content:center;}
+
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,.5);z-index:190;}
+
+/* ── CLOUDINARY IMAGE UPLOADER ── */
+.img-upload-zone{border:2px dashed var(--line);border-radius:12px;background:var(--ice);cursor:pointer;transition:border-color .2s,background .2s;overflow:hidden;position:relative;}
+.img-upload-zone:hover{border-color:var(--blue);background:#eff4ff;}
+.img-upload-zone.has-image{border-style:solid;border-color:rgba(37,99,235,.3);padding:0;}
+.img-upload-zone.uploading{border-color:var(--blue);background:#eff4ff;pointer-events:none;}
+.upload-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px 16px;text-align:center;}
+.upload-placeholder svg{width:28px;height:28px;color:var(--slate);}
+.upload-placeholder .up-title{font-size:13.5px;font-weight:600;color:var(--ink);}
+.upload-placeholder .up-sub{font-size:12px;color:var(--slate);}
+.upload-placeholder .up-types{font-family:var(--mono);font-size:10.5px;color:var(--slate);background:var(--line);padding:3px 8px;border-radius:4px;margin-top:2px;}
+.upload-progress{position:absolute;inset:0;background:rgba(37,99,235,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+.upload-progress .prog-bar{width:140px;height:5px;background:var(--line);border-radius:999px;overflow:hidden;}
+.upload-progress .prog-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px;transition:width .2s;}
+.upload-progress .prog-txt{font-size:12px;color:var(--blue);font-weight:600;}
+.img-preview-wrap{position:relative;width:100%;height:160px;}
+.img-preview-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.img-preview-wrap .img-overlay{position:absolute;inset:0;background:rgba(10,22,40,.55);opacity:0;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .2s;}
+.img-upload-zone:hover .img-overlay{opacity:1;}
+.img-overlay button{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:var(--body);}
+.img-ov-change{background:#fff;color:var(--ink);}
+.img-ov-remove{background:var(--red-bg);color:var(--red);}
+input[type="file"].hidden-file{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+
+/* RESPONSIVE */
+@media(max-width:1200px){.stat-grid{grid-template-columns:repeat(2,1fr);}.charts-row{grid-template-columns:1fr;}.sales-hero{grid-template-columns:1fr 1fr;}}
+@media(max-width:860px){
+  .sidebar{transform:translateX(-100%);width:280px;}
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-overlay{display:none;}
+  .sidebar-overlay.show{display:block;}
+  .main{margin-left:0;}
+  .hamburger{display:flex;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  .modal-row{grid-template-columns:1fr;}
+  .detail-row{grid-template-columns:1fr;}
+  .sales-hero{grid-template-columns:1fr;}
+  .topbar{padding:0 16px;}
+  .pricing-tabs-row{flex-wrap:wrap;}
+}
+@media(max-width:720px){
+  /* Search boxes, filter dropdowns, and action buttons in card headers
+     were designed for a wide desktop row — stack them full-width instead
+     of letting them cram into an unreadable single line on a phone. */
+  .card-head .actions{flex-direction:column;align-items:stretch;width:100%;}
+  .card-head .actions .search-box,
+  .card-head .actions .filter-select,
+  .card-head .actions .btn-sm{width:100%;}
+  .search-box input{width:100%;}
+  .req-tab{flex:1 1 auto;justify-content:center;text-align:center;}
+
+  /* Modal footer buttons (Cancel / Delete / Save) wrap and stretch
+     instead of overflowing or squeezing together on narrow screens. */
+  .modal-foot{flex-wrap:wrap;}
+  .modal-foot .btn-sm{flex:1 1 auto;justify-content:center;}
+
+  /* Paste-a-demo-ID rows: stack the input above the button rather than
+     squeezing both into one cramped line. */
+  .paste-id-row{flex-direction:column;}
+  .paste-id-row button{width:100%;}
+}
+@media(max-width:560px){
+  .stat-grid{grid-template-columns:1fr;}
+  .content{padding:16px;}
+  .card-head{flex-direction:column;align-items:flex-start;}
+  table{display:block;overflow-x:auto;}
+}
+@media(max-width:480px){
+  .sidebar{width:88vw;max-width:300px;}
+  .modal-head,.modal-body,.modal-foot{padding:16px;}
+  .stat-card{padding:18px 16px;}
+  .section-strip{flex-wrap:wrap;padding:16px 18px;}
+  th,td{padding:10px 12px;font-size:12.5px;}
+  /* Keep toast notifications fully on-screen instead of running off
+     the right edge, which is where they're anchored on desktop. */
+  .toast-wrap{left:12px;right:12px;bottom:12px;}
+  .toast{width:100%;}
+}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <img src="images/hamza-solutions-logo.png" alt="" onerror="this.style.display='none'">
+      <span>Hamza Solutions<small>ADMIN PANEL</small></span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Dashboard</div>
+      <button class="nav-item active" data-section="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Overview
+      </button>
+
+      <div class="nav-label">Homepage</div>
+      <button class="nav-item" data-section="demos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        Demos
+        <span class="nav-badge" id="demosBadge">0</span>
+      </button>
+      <button class="nav-item" data-section="requests">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Requests
+        <span class="nav-badge amber" id="requestsBadge">0</span>
+      </button>
+
+      <div class="nav-label">Business</div>
+      <button class="nav-item" data-section="sales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Sales
+        <span class="nav-badge green" id="salesBadge">GHS 0</span>
+      </button>
+      <button class="nav-item" data-section="projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg>
+        Projects
+      </button>
+
+      <div class="nav-label">People</div>
+      <button class="nav-item" data-section="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Users
+      </button>
+      <button class="nav-item" data-section="clients">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Clients
+        <span class="nav-badge" id="maintBadge">0</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">H</div>
+        <div class="info">
+          <strong id="sidebarName">Admin</strong>
+          <span id="sidebarEmail">—</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+        <div class="topbar-left">
+          <h1 id="topbarTitle">Overview</h1>
+          <p id="topbarSub">Welcome back — here's what's happening.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="logoutBtn" title="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ===== OVERVIEW ===== -->
+      <div class="section active" id="sec-overview">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(37,99,235,.1);">🎮</div>
+            <div class="lbl">Total demos</div>
+            <div class="val" id="ov-demos">—</div>
+            <div class="sub"><span class="up" id="ov-avail">—</span> available</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(22,163,74,.1);">💰</div>
+            <div class="lbl">Total sales (GHS)</div>
+            <div class="val" id="ov-sales">—</div>
+            <div class="sub"><span class="up" id="ov-claimed">—</span> claimed sales</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(217,119,6,.1);">📥</div>
+            <div class="lbl">Requests</div>
+            <div class="val" id="ov-reqs">—</div>
+            <div class="sub"><span class="am" id="ov-reqs-new">—</span> unread</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(13,148,136,.1);">🔧</div>
+            <div class="lbl">Under maintenance</div>
+            <div class="val" id="ov-maint">—</div>
+            <div class="sub"><span id="ov-clients">—</span> total clients</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Demo status breakdown</h3>
+            <div class="chart-wrap"><canvas id="chartDemoStatus"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Sales — claimed demos &amp; projects (GHS)</h3>
+            <div class="chart-wrap"><canvas id="chartSales"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Recent activity</h2></div>
+          <div class="activity-list" id="activityList">
+            <div class="act-item"><span style="color:var(--slate);font-size:13.5px;">Loading…</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DEMOS ===== -->
+      <div class="section" id="sec-demos">
+        <div class="section-strip">
+          <div class="ss-icon" style="background:rgba(37,99,235,.1);">🎮</div>
+          <div class="ss-info"><h2>Demo management</h2><p>Each demo gets a unique ID automatically. Set availability mode and manage all homepage demos here.</p></div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-head"><h2>Quick load by ID</h2></div>
+          <div style="padding:18px 20px;">
+            <div class="paste-id-box">
+              <label>Paste a demo ID to edit it instantly</label>
+              <div class="paste-id-row">
+                <input type="text" id="pasteIdInput" placeholder="e.g. HS-DEMO-A1B2C3…">
+                <button onclick="loadDemoById()">Load demo</button>
+              </div>
+              <p class="paste-id-hint">Every demo shows its ID in the table below. Copy and paste here to jump straight to editing.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>All demos</h2>
+            <div class="actions">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="demoSearch" placeholder="Search demos…">
+              </div>
+              <select class="filter-select" id="demoFilter">
+                <option value="">All statuses</option>
+                <option value="available">Available</option>
+                <option value="negotiating">Negotiating</option>
+                <option value="claimed">Claimed</option>
+                <option value="reserved">Reserved</option>
+              </select>
+              <select class="filter-select" id="demoCatFilter">
+                <option value="">All categories</option>
+                <option>Tournament System</option>
+                <option>Online Store</option>
+                <option>Business Website</option>
+                <option>Portfolio</option>
+                <option>Custom Software</option>
+                <option>Internal Tool</option>
+                <option>Mobile App</option>
+                <option>Landing Page</option>
+              </select>
+              <button class="btn-sm btn-primary" id="addDemoBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add demo
+              </button>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Demo name</th><th>Category</th><th>Price (GHS)</th><th>Mode</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="demoTableBody">
+              <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr>
+            </tbody>
+          </table>
+          <div class="pagination"><span id="demoPagInfo">—</span><div class="page-btns" id="demoPagBtns"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== REQUESTS ===== -->
+      <div class="section" id="sec-requests">
+        <div class="pricing-tabs-row" style="display:flex;gap:10px;margin-bottom:20px;">
+          <button class="req-tab active" data-reqtab="demo" id="reqTabDemo">🎮 Demo requests <span class="nav-badge" id="demoReqBadge" style="background:var(--blue);">0</span></button>
+          <button class="req-tab" data-reqtab="project" id="reqTabProject">📥 Project requests <span class="nav-badge" id="projReqBadge" style="background:var(--amber);">0</span></button>
+        </div>
+
+        <!-- DEMO REQUESTS -->
+        <div class="card req-panel" id="reqPanelDemo">
+          <div class="card-head">
+            <h2>Demo requests</h2>
+            <div class="actions">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="reqSearchDemo" placeholder="Search demo requests…">
+              </div>
+              <select class="filter-select" id="reqFilterDemo">
+                <option value="">All statuses</option>
+                <option value="new">New</option>
+                <option value="pending">Pending</option>
+                <option value="done">Done</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Demo requested</th><th>Business / Phone</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="reqDemoTableBody"><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr></tbody>
+          </table>
+          <div class="pagination"><span id="reqDemoPagInfo">—</span><div class="page-btns" id="reqDemoPagBtns"></div></div>
+        </div>
+
+        <!-- PROJECT REQUESTS -->
+        <div class="card req-panel" id="reqPanelProject" style="display:none;">
+          <div class="card-head">
+            <h2>Project requests</h2>
+            <div class="actions">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="reqSearchProject" placeholder="Search project requests…">
+              </div>
+              <select class="filter-select" id="reqFilterProject">
+                <option value="">All statuses</option>
+                <option value="new">New</option>
+                <option value="pending">Pending</option>
+                <option value="done">Done</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Name</th><th>Plan</th><th>Maintenance</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="reqProjectTableBody"><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr></tbody>
+          </table>
+          <div class="pagination"><span id="reqProjectPagInfo">—</span><div class="page-btns" id="reqProjectPagBtns"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== SALES ===== -->
+      <div class="section" id="sec-sales">
+        <div class="sales-hero">
+          <div class="sales-big" style="grid-column:span 1;">
+            <div class="lbl">Total revenue (USD)</div>
+            <div class="amount">$<span id="sales-total">0</span></div>
+            <div class="sub">from requests marked Done</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--green-bg);">🎮</div>
+            <div class="lbl">Demo sales</div>
+            <div class="val" id="sales-demo-count">—</div>
+            <div class="sub"><span class="am" id="sales-demo-val">$0</span></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--amber-bg);">📥</div>
+            <div class="lbl">Project sales</div>
+            <div class="val" id="sales-project-count">—</div>
+            <div class="sub"><span class="am" id="sales-project-val">$0</span></div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Revenue by category (USD)</h3>
+            <div class="chart-wrap"><canvas id="chartSalesCat"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Request pipeline (demo + project)</h3>
+            <div class="chart-wrap"><canvas id="chartPipeline"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Completed requests — sales log</h2>
+            <div class="actions">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="salesSearch" placeholder="Search sales…">
+              </div>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Type</th><th>Client</th><th>Item</th><th>Amount (USD)</th><th>Completed on</th></tr></thead>
+            <tbody id="salesTableBody"><tr><td colspan="5" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr></tbody>
+          </table>
+          <div style="padding:14px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--slate);">
+            Total shown: <strong id="salesTotalShown">$0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PROJECTS ===== -->
+      <div class="section" id="sec-projects">
+        <div class="card">
+          <div class="card-head">
+            <h2>Portfolio projects</h2>
+            <div class="actions">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="projSearch" placeholder="Search projects…">
+              </div>
+              <button class="btn-sm btn-primary" id="addProjectBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add project
+              </button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Project name</th><th>Category</th><th>Price (GHS)</th><th>URL</th><th>Publish status</th><th>Actions</th></tr></thead>
+            <tbody id="projTableBody"><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr></tbody>
+          </table>
+          <div class="pagination"><span id="projPagInfo">—</span><div class="page-btns" id="projPagBtns"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== USERS ===== -->
+      <div class="section" id="sec-users">
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Users by role</h3>
+            <div class="chart-wrap"><canvas id="chartUserRole"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Registrations over time</h3>
+            <div class="chart-wrap"><canvas id="chartUserTime"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Registered users</h2>
+            <div class="actions">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="userSearch" placeholder="Search users…">
+              </div>
+              <select class="filter-select" id="userFilter">
+                <option value="">All</option>
+                <option value="admin">Admin</option>
+                <option value="user">User</option>
+              </select>
+              <select class="filter-select" id="userProvFilter">
+                <option value="">All providers</option>
+                <option value="google">Google</option>
+                <option value="password">Email/Password</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>User</th><th>Email</th><th>Provider</th><th>Joined</th><th>Role</th><th>Actions</th></tr></thead>
+            <tbody id="userTableBody"><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr></tbody>
+          </table>
+          <div class="pagination"><span id="userPagInfo">—</span><div class="page-btns" id="userPagBtns"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== CLIENTS ===== -->
+      <div class="section" id="sec-clients">
+        <div class="section-strip">
+          <div class="ss-icon" style="background:var(--teal-bg);">🏢</div>
+          <div class="ss-info"><h2>Client management</h2><p>Track what each client purchased, which websites you're actively maintaining, and their current support status.</p></div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--teal-bg);">🔧</div>
+            <div class="lbl">Active maintenance</div>
+            <div class="val" id="cl-maint">—</div>
+            <div class="sub">websites monitored</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--green-bg);">✅</div>
+            <div class="lbl">All clients</div>
+            <div class="val" id="cl-total">—</div>
+            <div class="sub">in system</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--amber-bg);">⚠️</div>
+            <div class="lbl">Needs attention</div>
+            <div class="val" id="cl-warn">—</div>
+            <div class="sub">paused / expired</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Clients</h2>
+            <div class="actions">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="clientSearch" placeholder="Search clients…">
+              </div>
+              <select class="filter-select" id="clientFilter">
+                <option value="">All statuses</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="active">Active (no maint.)</option>
+                <option value="paused">Paused</option>
+                <option value="inactive">Inactive</option>
+              </select>
+              <button class="btn-sm btn-primary" id="addClientBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add client
+              </button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Client</th><th>Website / Product</th><th>Purchased</th><th>Price (GHS)</th><th>Maintenance</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="clientTableBody"><tr><td colspan="7" style="text-align:center;padding:40px;color:var(--slate);">Loading…</td></tr></tbody>
+          </table>
+          <div class="pagination"><span id="clientPagInfo">—</span><div class="page-btns" id="clientPagBtns"></div></div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- DEMO MODAL -->
+<div class="modal-overlay" id="demoModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h3 id="demoModalTitle">Add demo</h3>
+      <button class="modal-close" data-close="demoModal">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="paste-id-box">
+        <label>Or paste an existing demo ID to load it</label>
+        <div class="paste-id-row">
+          <input type="text" id="modalPasteId" placeholder="HS-DEMO-XXXXXX">
+          <button onclick="loadDemoByIdInModal()">Load</button>
+        </div>
+      </div>
+
+      <div style="background:var(--ice);border:1px solid var(--line);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:12px;color:var(--slate);font-weight:600;">AUTO-GENERATED ID:</span>
+        <span class="demo-id-badge" id="demoIdPreview">Will be assigned on save</span>
+      </div>
+
+      <div class="modal-row">
+        <div class="modal-field"><label>Demo name *</label><input type="text" id="dm-name" placeholder="e.g. TournaHub Pro"></div>
+        <div class="modal-field">
+          <label>Category *</label>
+          <select id="dm-category">
+            <option>Tournament System</option><option>Online Store</option><option>Business Website</option>
+            <option>Portfolio</option><option>Custom Software</option><option>Internal Tool</option>
+            <option>Mobile App</option><option>Landing Page</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-field"><label>Description</label><textarea id="dm-desc" placeholder="What does this demo showcase?"></textarea></div>
+      <div class="modal-row">
+        <div class="modal-field"><label>Demo URL</label><input type="url" id="dm-url" placeholder="https://demo.example.com"></div>
+        <div class="modal-field"><label>Price (GHS) — used in sales</label><input type="number" id="dm-price" placeholder="e.g. 2500" min="0"></div>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>Thumbnail image — from device</label>
+          <div class="img-upload-zone" id="dm-img-zone" onclick="triggerUpload('dm-img-file','dm-img-zone','dm-img')">
+            <div class="upload-placeholder" id="dm-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9l4-4 4 4 4-5 4 5"/><circle cx="8.5" cy="13.5" r="1.5"/></svg>
+              <span class="up-title">Click to choose image</span>
+              <span class="up-sub">Select from your device</span>
+              <span class="up-types">JPG · PNG · WEBP · up to 10MB</span>
+            </div>
+            <div class="upload-progress" id="dm-img-progress" style="display:none">
+              <div class="prog-bar"><div class="prog-fill" id="dm-img-prog-fill" style="width:0%"></div></div>
+              <span class="prog-txt" id="dm-img-prog-txt">Uploading…</span>
+            </div>
+            <div class="img-preview-wrap" id="dm-img-preview" style="display:none">
+              <img id="dm-img-preview-img" src="" alt="Preview">
+              <div class="img-overlay">
+                <button class="img-ov-change" onclick="event.stopPropagation();triggerUpload('dm-img-file','dm-img-zone','dm-img')">Change</button>
+                <button class="img-ov-remove" onclick="event.stopPropagation();clearImage('dm-img-zone','dm-img-preview','dm-img-placeholder','dm-img')">Remove</button>
+              </div>
+            </div>
+            <input type="file" id="dm-img-file" class="hidden-file" accept="image/*" onchange="handleFileSelect(this,'dm-img-zone','dm-img-preview','dm-img-placeholder','dm-img-progress','dm-img-prog-fill','dm-img-prog-txt','dm-img-preview-img','dm-img')" onclick="event.stopPropagation()">
+          </div>
+          <input type="hidden" id="dm-img" value="">
+        </div>
+        <div class="modal-field"><label>Tags (comma-separated)</label><input type="text" id="dm-tags" placeholder="React, Firebase, Tournaments"></div>
+      </div>
+
+      <div class="modal-field">
+        <label>Availability mode</label>
+        <div class="status-pills" id="demoStatusPills">
+          <span class="status-pill selected" data-val="available">✅ Available</span>
+          <span class="status-pill" data-val="negotiating">🤝 Negotiating</span>
+          <span class="status-pill" data-val="claimed">🔒 Claimed</span>
+          <span class="status-pill" data-val="reserved">📌 Reserved</span>
+        </div>
+        <input type="hidden" id="dm-status" value="available">
+        <p style="font-size:12px;color:var(--slate);margin-top:8px;">When set to <strong>Claimed</strong>, the price is automatically added to your sales total.</p>
+      </div>
+
+      <div class="modal-row">
+        <div class="modal-field"><label>Featured on homepage?</label><select id="dm-featured"><option value="false">No — normal listing</option><option value="true">Yes — show at top</option></select></div>
+        <div class="modal-field"><label>Claimed by (client name)</label><input type="text" id="dm-claimedby" placeholder="e.g. John Mensah"></div>
+      </div>
+      <div class="modal-field"><label>Internal notes</label><textarea id="dm-notes" placeholder="Notes about negotiations, client details…" style="min-height:60px;"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-sm btn-ghost" data-close="demoModal">Cancel</button>
+      <button class="btn-sm btn-danger" id="dm-delete" style="display:none;">Delete demo</button>
+      <button class="btn-sm btn-primary" id="dm-save">Save demo</button>
+    </div>
+  </div>
+</div>
+
+<!-- REQUEST DETAIL MODAL -->
+<div class="modal-overlay" id="reqModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="reqModalTitle">Request detail</h3><button class="modal-close" data-close="reqModal">×</button></div>
+    <div class="modal-body">
+      <div class="detail-row">
+        <div class="detail-item"><label>Name</label><p id="rd-name">—</p></div>
+        <div class="detail-item"><label>Email</label><p id="rd-email">—</p></div>
+      </div>
+
+      <!-- DEMO-REQUEST FIELDS -->
+      <div id="rd-demo-fields">
+        <div class="detail-row">
+          <div class="detail-item"><label>Demo requested</label><p id="rd-demo-name">—</p></div>
+          <div class="detail-item"><label>Demo ID</label><p id="rd-demo-id">—</p></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-item"><label>Business name</label><p id="rd-biz">—</p></div>
+          <div class="detail-item"><label>Phone</label><p id="rd-phone">—</p></div>
+        </div>
+      </div>
+
+      <!-- PROJECT-REQUEST FIELDS -->
+      <div id="rd-project-fields">
+        <div class="detail-row">
+          <div class="detail-item"><label>Plan</label><p id="rd-plan">—</p></div>
+          <div class="detail-item"><label>Maintenance</label><p id="rd-maintenance">—</p></div>
+        </div>
+      </div>
+
+      <div class="detail-row">
+        <div class="detail-item"><label>Date</label><p id="rd-date">—</p></div>
+        <div class="detail-item"><label>Type</label><p id="rd-type">—</p></div>
+      </div>
+
+      <div class="modal-field"><label>Update status</label><select id="rd-status"><option value="new">New</option><option value="pending">Pending</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select></div>
+
+      <div class="modal-field" id="rd-sale-amount-wrap" style="display:none;">
+        <label>Sale amount (USD) — counted in Sales</label>
+        <input type="number" id="rd-sale-amount" min="0" step="0.01" placeholder="e.g. 150">
+        <p style="font-size:12px;color:var(--slate);margin-top:6px;">Marking this request <strong>Done</strong> adds this amount to your Sales total.</p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-sm btn-ghost" data-close="reqModal">Close</button>
+      <button class="btn-sm btn-danger" id="rd-delete">Delete</button>
+      <button class="btn-sm btn-primary" id="rd-save">Save status</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="projModalTitle">Add project</h3><button class="modal-close" data-close="projectModal">×</button></div>
+    <div class="modal-body">
+      <div class="modal-row">
+        <div class="modal-field"><label>Project name</label><input type="text" id="pm-name" placeholder="e.g. Adama's Hub"></div>
+        <div class="modal-field"><label>Category</label><select id="pm-category"><option>Tournament System</option><option>Online Store</option><option>Business Website</option><option>Portfolio</option><option>Custom Software</option><option>Internal Tool</option></select></div>
+      </div>
+      <div class="modal-field"><label>Description</label><textarea id="pm-desc"></textarea></div>
+      <div class="modal-field"><label>Live URL</label><input type="url" id="pm-url" placeholder="https://…"></div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>Project thumbnail — from device</label>
+          <div class="img-upload-zone" id="pm-img-zone" onclick="triggerUpload('pm-img-file','pm-img-zone','pm-img')">
+            <div class="upload-placeholder" id="pm-img-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9l4-4 4 4 4-5 4 5"/><circle cx="8.5" cy="13.5" r="1.5"/></svg>
+              <span class="up-title">Click to choose image</span>
+              <span class="up-sub">Select from your device</span>
+              <span class="up-types">JPG · PNG · WEBP · up to 10MB</span>
+            </div>
+            <div class="upload-progress" id="pm-img-progress" style="display:none">
+              <div class="prog-bar"><div class="prog-fill" id="pm-img-prog-fill" style="width:0%"></div></div>
+              <span class="prog-txt" id="pm-img-prog-txt">Uploading…</span>
+            </div>
+            <div class="img-preview-wrap" id="pm-img-preview" style="display:none">
+              <img id="pm-img-preview-img" src="" alt="Preview">
+              <div class="img-overlay">
+                <button class="img-ov-change" onclick="event.stopPropagation();triggerUpload('pm-img-file','pm-img-zone','pm-img')">Change</button>
+                <button class="img-ov-remove" onclick="event.stopPropagation();clearImage('pm-img-zone','pm-img-preview','pm-img-placeholder','pm-img')">Remove</button>
+              </div>
+            </div>
+            <input type="file" id="pm-img-file" class="hidden-file" accept="image/*" onchange="handleFileSelect(this,'pm-img-zone','pm-img-preview','pm-img-placeholder','pm-img-progress','pm-img-prog-fill','pm-img-prog-txt','pm-img-preview-img','pm-img')" onclick="event.stopPropagation()">
+          </div>
+          <input type="hidden" id="pm-img" value="">
+        </div>
+        <div class="modal-field"><label>Publish status (homepage visibility)</label><select id="pm-status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+      </div>
+      <div class="modal-field"><label>Price (GHS)</label><input type="number" id="pm-price" placeholder="e.g. 2500" min="0"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-sm btn-ghost" data-close="projectModal">Cancel</button>
+      <button class="btn-sm btn-primary" id="pm-save">Save project</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT MODAL -->
+<div class="modal-overlay" id="clientModal">
+  <div class="modal wide">
+    <div class="modal-head"><h3 id="clientModalTitle">Add client</h3><button class="modal-close" data-close="clientModal">×</button></div>
+    <div class="modal-body">
+      <div class="modal-row">
+        <div class="modal-field"><label>Client name *</label><input type="text" id="cl-name" placeholder="e.g. Adama Mensah"></div>
+        <div class="modal-field"><label>Email</label><input type="email" id="cl-email" placeholder="client@email.com"></div>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field"><label>Phone</label><input type="text" id="cl-phone" placeholder="+233 …"></div>
+        <div class="modal-field"><label>Company / Business name</label><input type="text" id="cl-company" placeholder="Business name"></div>
+      </div>
+      <div class="modal-field"><label>Website / Product purchased</label><input type="text" id="cl-website" placeholder="https://… or description"></div>
+      <div class="modal-row">
+        <div class="modal-field"><label>What they purchased</label><input type="text" id="cl-purchased" placeholder="e.g. Online Store, Tournament System"></div>
+        <div class="modal-field"><label>Price paid (GHS)</label><input type="number" id="cl-price" placeholder="e.g. 3500" min="0"></div>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field"><label>Purchase date</label><input type="date" id="cl-date"></div>
+        <div class="modal-field">
+          <label>Status</label>
+          <select id="cl-status">
+            <option value="maintenance">🔧 Maintenance (active monitoring)</option>
+            <option value="active">✅ Active (no maintenance)</option>
+            <option value="paused">⏸ Paused</option>
+            <option value="inactive">❌ Inactive</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field"><label>Maintenance plan</label><select id="cl-plan"><option value="">None</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="annual">Annual</option></select></div>
+        <div class="modal-field"><label>Next renewal / check-in</label><input type="date" id="cl-renewal"></div>
+      </div>
+      <div class="modal-field"><label>Notes (what to monitor, special requirements)</label><textarea id="cl-notes" placeholder="e.g. Check uptime weekly, update plugins monthly…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-sm btn-ghost" data-close="clientModal">Cancel</button>
+      <button class="btn-sm btn-danger" id="cl-delete" style="display:none;">Delete client</button>
+      <button class="btn-sm btn-primary" id="cl-save">Save client</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="ci" id="confirmIcon">⚠️</div>
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmMsg">This cannot be undone.</p>
+    <div class="btns">
+      <button class="btn-sm btn-ghost" id="confirmCancel">Cancel</button>
+      <button class="btn-sm btn-danger" id="confirmOk">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+
+<!--
+  =========================================================
+  SECURITY NOTES
+  =========================================================
+  1. This page's admin check (below, in onAuthStateChanged)
+     is a UX gate only. It does NOT stop a logged-in non-admin
+     from reading/writing these collections directly via the
+     browser console. Firestore rules MUST independently
+     restrict demos, requests, projects, users, clients to
+     request.auth.token.admin == true for both read and write.
+
+  2. All Firestore-sourced text below is passed through
+     escapeHtml() before being placed in innerHTML, because
+     requests are submitted by anonymous public visitors and
+     could otherwise contain script payloads (stored XSS).
+     Any NEW render function added later must do the same for
+     any field that didn't originate from this admin's own
+     input.
+  =========================================================
+-->
+<script>
+const FB = {
+  apiKey:"AIzaSyCeJ5vTukY18IPn25rgt_nxy28695Ge6KU",
+  authDomain:"hamza-solutions-21363.firebaseapp.com",
+  projectId:"hamza-solutions-21363",
+  storageBucket:"hamza-solutions-21363.firebasestorage.app",
+  messagingSenderId:"595940347579",
+  appId:"1:595940347579:web:dcacaed710ffa4ece4e39e"
+};
+firebase.initializeApp(FB);
+const auth = firebase.auth();
+const db   = firebase.firestore();
+
+// ─── XSS-SAFE ESCAPING ──────────────────────────
+// Applied to every Firestore-sourced value before it goes into
+// an innerHTML template — see security note above.
+function escapeHtml(str){
+  return String(str ?? '').replace(/[&<>"']/g, s => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[s]));
+}
+// For values placed inside an href/src attribute: escape AND block
+// javascript:/data: URIs, since escapeHtml alone doesn't stop those.
+function safeUrl(str){
+  const s = String(str ?? '').trim();
+  if(!s) return '';
+  if(/^javascript:/i.test(s) || /^data:/i.test(s)) return '';
+  return escapeHtml(s);
+}
+
+// ─── ID GENERATOR ───────────────────────────────
+function genDemoId(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let id='HS-DEMO-';
+  for(let i=0;i<6;i++) id+=chars[Math.floor(Math.random()*chars.length)];
+  return id;
+}
+
+// ─── HELPERS ────────────────────────────────────
+function toast(msg,type='default'){
+  const w=document.getElementById('toastWrap');
+  const t=document.createElement('div');
+  t.className='toast'+(type!=='default'?' '+type:'');
+  t.innerHTML=`<span>${type==='success'?'✓':type==='error'?'✕':'ℹ'}</span> ${escapeHtml(msg)}`;
+  w.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),350);},3200);
+}
+
+function confirmDlg(icon,title,msg,onOk,okLabel='Delete'){
+  const ov=document.getElementById('confirmOverlay');
+  document.getElementById('confirmIcon').textContent=icon;
+  document.getElementById('confirmTitle').textContent=title;
+  document.getElementById('confirmMsg').textContent=msg;
+  ov.classList.add('open');
+  const ok=document.getElementById('confirmOk'),can=document.getElementById('confirmCancel');
+  ok.textContent=okLabel;
+  const close=()=>{ov.classList.remove('open');ok.onclick=null;can.onclick=null;};
+  ok.onclick=()=>{close();onOk();};can.onclick=close;
+}
+
+function fmtDate(ts){
+  if(!ts)return'—';
+  const d=ts.toDate?ts.toDate():new Date(ts);
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+function fmtGHS(n){
+  const num=parseFloat(n)||0;
+  return num.toLocaleString('en-GH',{minimumFractionDigits:0,maximumFractionDigits:2});
+}
+
+function badgeHtml(status){
+  const map={
+    new:'badge-new',pending:'badge-pending',done:'badge-done',cancelled:'badge-cancelled',
+    draft:'badge-draft',published:'badge-published',
+    available:'badge-available',negotiating:'badge-negotiating',claimed:'badge-claimed',reserved:'badge-reserved',
+    active:'badge-active',inactive:'badge-inactive',admin:'badge-admin',user:'badge-inactive',
+    maintenance:'badge-maintenance',paused:'badge-paused'
+  };
+  const labels={negotiating:'🤝 Negotiating',claimed:'🔒 Claimed',reserved:'📌 Reserved',maintenance:'🔧 Maintenance'};
+  // status always comes from a fixed set of values controlled by this
+  // admin UI (never free text), but escape anyway as defense in depth.
+  return`<span class="badge ${map[status]||'badge-draft'}">${escapeHtml(labels[status]||status)}</span>`;
+}
+
+// ─── NAV ────────────────────────────────────────
+const sectionMeta={
+  overview: {title:'Overview',sub:'Welcome back — here\'s what\'s happening across Hamza Solutions.'},
+  demos:    {title:'Demos',sub:'Add, edit, and control the availability mode of every homepage demo.'},
+  requests: {title:'Project requests',sub:'Review and manage all incoming project enquiries.'},
+  sales:    {title:'Sales',sub:'Track revenue from claimed demos & projects and your deal pipeline.'},
+  projects: {title:'Portfolio projects',sub:'Manage the work shown on the public website.'},
+  users:    {title:'Users',sub:'All registered accounts — Firebase Auth (Google & Email/Password).'},
+  clients:  {title:'Clients',sub:'Manage client purchases and website maintenance schedules.'},
+};
+
+function switchSection(name){
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.section===name));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='sec-'+name));
+  const m=sectionMeta[name]||{};
+  document.getElementById('topbarTitle').textContent=m.title||name;
+  document.getElementById('topbarSub').textContent=m.sub||'';
+  closeSidebar();
+  if(name==='users') buildUserCharts();
+  if(name==='sales') buildSalesCharts();
+}
+
+document.querySelectorAll('.nav-item[data-section]').forEach(btn=>{
+  btn.addEventListener('click',()=>switchSection(btn.dataset.section));
+});
+
+// mobile
+const sidebar=document.getElementById('sidebar'),sbOv=document.getElementById('sidebarOverlay');
+function openSidebar(){sidebar.classList.add('open');sbOv.classList.add('show');}
+function closeSidebar(){sidebar.classList.remove('open');sbOv.classList.remove('show');}
+document.getElementById('hamburger').addEventListener('click',openSidebar);
+sbOv.addEventListener('click',closeSidebar);
+
+// logout
+document.getElementById('logoutBtn').addEventListener('click',()=>{
+  confirmDlg('👋','Log out?','You\'ll be signed out and returned to the login page.',async()=>{
+    try{
+      await auth.signOut();
+      window.location.href='login.html';
+    }catch(e){
+      console.error('Logout failed:',e);
+      toast('Logout failed: '+e.message,'error');
+    }
+  },'Log out');
+});
+
+// modals
+document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.close).classList.remove('open')));
+document.querySelectorAll('.modal-overlay').forEach(ov=>ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open');}));
+
+// status pills — scoped per group, since both the Demo and Project modals
+// now have their own independent set of pills
+function wireStatusPills(containerId, hiddenInputId){
+  const container = document.getElementById(containerId);
+  if(!container) return;
+  container.querySelectorAll('.status-pill').forEach(pill=>{
+    pill.addEventListener('click',()=>{
+      container.querySelectorAll('.status-pill').forEach(p=>p.classList.remove('selected'));
+      pill.classList.add('selected');
+      document.getElementById(hiddenInputId).value=pill.dataset.val;
+    });
+  });
+}
+wireStatusPills('demoStatusPills','dm-status');
+
+// ─── AUTH ────────────────────────────────────────
+auth.onAuthStateChanged(async user=>{
+  if(!user){
+    window.location.href='login.html';
+    return;
+  }
+  let tokenResult;
+  try{
+    tokenResult = await user.getIdTokenResult();
+  }catch(e){
+    console.error('Failed to read auth token:', e);
+    window.location.href='index.html';
+    return;
+  }
+  if(tokenResult.claims.admin !== true){
+    alert("You don't have admin access.");
+    window.location.href='index.html';
+    return;
+  }
+
+  const name=user.displayName||user.email.split('@')[0];
+  document.getElementById('sidebarAvatar').textContent=name.charAt(0).toUpperCase();
+  document.getElementById('sidebarName').textContent=name;
+  document.getElementById('sidebarEmail').textContent=user.email;
+
+  bootDashboard();
+});
+
+// ─── DATA STORE ─────────────────────────────────
+let allDemos=[],allRequests=[],allProjects=[],allUsers=[],allClients=[];
+let demoPage=1,reqPage=1,projPage=1,userPage=1,clientPage=1;
+let filteredDemos=[],filteredReqs=[],filteredProjs=[],filteredUsers=[],filteredClients=[];
+const PER={demo:10,req:8,proj:8,user:10,client:10};
+let editingDemoId=null,editingProjId=null,editingClientId=null;
+let chartDemoStatus=null,chartSalesMain=null,chartSalesCat=null,chartPipeline=null,chartUserRole=null,chartUserTime=null;
+
+// ─── OVERVIEW ────────────────────────────────────
+async function loadOverview(){
+  try{
+    const [dSnap,rSnap,pSnap,cSnap]=await Promise.all([
+      db.collection('demos').get(),
+      db.collection('requests').get(),
+      db.collection('projects').get(),
+      db.collection('clients').get(),
+    ]);
+    allDemos=dSnap.docs.map(d=>({id:d.id,...d.data()}));
+    allRequests=rSnap.docs.map(d=>({id:d.id,...d.data()}));
+    allProjects=pSnap.docs.map(d=>({id:d.id,...d.data()}));
+    allClients=cSnap.docs.map(d=>({id:d.id,...d.data()}));
+
+    const {completed, total:salesTotal} = getCompletedSales();
+    const maintCount=allClients.filter(c=>c.status==='maintenance').length;
+    const newReqs=allRequests.filter(r=>r.status==='new').length;
+
+    document.getElementById('ov-demos').textContent=allDemos.length;
+    document.getElementById('ov-avail').textContent=allDemos.filter(d=>!d.status||d.status==='available').length;
+    document.getElementById('ov-sales').textContent='$'+fmtUSD(salesTotal);
+    document.getElementById('ov-claimed').textContent=completed.length;
+    document.getElementById('ov-reqs').textContent=allRequests.length;
+    document.getElementById('ov-reqs-new').textContent=newReqs;
+    document.getElementById('ov-maint').textContent=maintCount;
+    document.getElementById('ov-clients').textContent=allClients.length;
+
+    document.getElementById('requestsBadge').textContent=newReqs;
+    document.getElementById('demosBadge').textContent=allDemos.length;
+    document.getElementById('maintBadge').textContent=maintCount;
+    document.getElementById('salesBadge').textContent='$'+fmtUSD(salesTotal);
+
+    // Overview charts
+    buildOverviewCharts(allDemos,completed);
+
+    // Activity — every label/sub below is built from Firestore data,
+    // some of it (requests) submitted by anonymous public visitors, so
+    // it is escaped before going into innerHTML.
+    const acts=[
+      ...allDemos.map(d=>({type:'demo',label:`Demo "${escapeHtml(d.name||'?')}" — ${escapeHtml(d.status||'available')}`,sub:`ID: ${escapeHtml(d.demoId||d.id)} · GHS ${fmtGHS(d.price)}`,ts:d.createdAt,dot:'blue'})),
+      ...allRequests.map(r=>({type:'req',label:`${isDemoRequest(r)?'Demo':'Project'} request from ${escapeHtml(r.name||'?')}`,sub:isDemoRequest(r)?`Demo: ${escapeHtml(r.demoName||'—')}`:`Plan: ${escapeHtml((r.plan||'—').replace(/-/g,' '))}`,ts:r.createdAt,dot:'amber'})),
+      ...allClients.map(c=>({type:'client',label:`Client "${escapeHtml(c.name||'?')}" — ${escapeHtml(c.status||'active')}`,sub:`${escapeHtml(c.purchased||'—')} · GHS ${fmtGHS(c.price)}`,ts:c.createdAt,dot:'teal'})),
+    ].filter(a=>a.ts).sort((a,b)=>{
+      const da=a.ts.toDate?a.ts.toDate():new Date(a.ts);
+      const db_=b.ts.toDate?b.ts.toDate():new Date(b.ts);
+      return db_-da;
+    }).slice(0,10);
+    const icons={demo:'🎮',req:'📥',project:'🗂️',client:'🏢'};
+    document.getElementById('activityList').innerHTML=acts.length
+      ?acts.map(a=>`<div class="act-item"><div class="act-dot ${a.dot}">${icons[a.type]||'•'}</div><div class="act-info"><strong>${a.label}</strong><span>${a.sub}</span></div><span class="act-time">${fmtDate(a.ts)}</span></div>`).join('')
+      :'<div class="act-item"><span style="color:var(--slate);font-size:13.5px;">No activity yet.</span></div>';
+  }catch(e){console.error('Overview:',e);}
+}
+
+function buildOverviewCharts(demos,completed){
+  const statuses=['available','negotiating','claimed','reserved'];
+  const sCounts=statuses.map(s=>demos.filter(d=>(d.status||'available')===s).length);
+
+  if(chartDemoStatus) chartDemoStatus.destroy();
+  chartDemoStatus=new Chart(document.getElementById('chartDemoStatus'),{
+    type:'doughnut',
+    data:{labels:['Available','Negotiating','Claimed','Reserved'],datasets:[{data:sCounts,backgroundColor:['#16a34a','#d97706','#dc2626','#7c3aed'],borderWidth:2,borderColor:'#fff'}]},
+    options:{plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:12}}},cutout:'65%',responsive:true,maintainAspectRatio:false}
+  });
+
+  // Sales bar chart — completed requests by month, in USD
+  const months={};
+  completed.forEach(r=>{
+    const ts = r.completedAt||r.createdAt;
+    if(!ts)return;
+    const dt=ts.toDate?ts.toDate():new Date(ts);
+    const key=dt.toLocaleDateString('en-GB',{month:'short',year:'2-digit'});
+    months[key]=(months[key]||0)+(parseFloat(r.saleAmountUSD)||0);
+  });
+  const mKeys=Object.keys(months).slice(-8);
+  if(chartSalesMain) chartSalesMain.destroy();
+  chartSalesMain=new Chart(document.getElementById('chartSales'),{
+    type:'bar',
+    data:{labels:mKeys.length?mKeys:['No data'],datasets:[{label:'USD',data:mKeys.length?mKeys.map(k=>months[k]):[0],backgroundColor:'rgba(37,99,235,.75)',borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v.toLocaleString()}}},responsive:true,maintainAspectRatio:false}
+  });
+}
+
+// ─── DEMOS ───────────────────────────────────────
+async function loadDemos(){
+  try{
+    const snap=await db.collection('demos').orderBy('createdAt','desc').get();
+    allDemos=snap.docs.map(d=>({id:d.id,...d.data()}));
+    filterDemos();
+  }catch(e){
+    document.getElementById('demoTableBody').innerHTML=`<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--slate);">No demos collection yet.</td></tr>`;
+  }
+}
+
+function filterDemos(){
+  const q=document.getElementById('demoSearch').value.toLowerCase();
+  const f=document.getElementById('demoFilter').value;
+  const c=document.getElementById('demoCatFilter').value;
+  filteredDemos=allDemos.filter(d=>{
+    const mQ=!q||(d.name||'').toLowerCase().includes(q)||(d.demoId||'').toLowerCase().includes(q)||(d.category||'').toLowerCase().includes(q);
+    const mF=!f||(d.status||'available')===f;
+    const mC=!c||(d.category||'')===c;
+    return mQ&&mF&&mC;
+  });
+  demoPage=1;renderDemos();
+}
+
+function renderDemos(){
+  const start=(demoPage-1)*PER.demo;
+  const page=filteredDemos.slice(start,start+PER.demo);
+  const tb=document.getElementById('demoTableBody');
+  if(!page.length){tb.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">No demos found.</td></tr>`;return;}
+  tb.innerHTML=page.map(d=>`
+    <tr>
+      <td><span class="demo-id-badge">${escapeHtml(d.demoId||d.id)}</span></td>
+      <td>
+        <strong>${escapeHtml(d.name||'—')}</strong>
+        ${d.featured===true||d.featured==='true'?'<span style="margin-left:6px;font-size:10px;background:rgba(37,99,235,.1);color:var(--blue);padding:2px 7px;border-radius:999px;font-weight:700;">FEATURED</span>':''}
+      </td>
+      <td style="font-size:13px;color:var(--slate);">${escapeHtml(d.category||'—')}</td>
+      <td><strong>GHS ${fmtGHS(d.price)}</strong></td>
+      <td>${badgeHtml(d.status||'available')}</td>
+      <td>
+        <div class="tbl-actions">
+          <button class="tbl-btn" onclick="openDemoModal('${d.id}')">Edit</button>
+          <button class="tbl-btn amber" onclick="quickStatus('${d.id}','negotiating')">🤝</button>
+          <button class="tbl-btn purple" onclick="quickStatus('${d.id}','reserved')">📌</button>
+          <button class="tbl-btn red-soft" onclick="quickStatus('${d.id}','claimed')">🔒 Claim</button>
+          <button class="tbl-btn danger" onclick="deleteDemo('${d.id}')">Del</button>
+        </div>
+      </td>
+    </tr>`).join('');
+  renderPag('demoPagInfo','demoPagBtns',filteredDemos.length,demoPage,PER.demo,p=>{demoPage=p;renderDemos();});
+}
+
+async function quickStatus(id,status){
+  await db.collection('demos').doc(id).update({status});
+  const d=allDemos.find(x=>x.id===id);if(d)d.status=status;
+  renderDemos();toast(`Demo set to ${status}.`,'success');
+  loadOverview();loadSales();
+}
+
+async function openDemoModal(id){
+  editingDemoId=id||null;
+  const d=id?allDemos.find(x=>x.id===id):null;
+  document.getElementById('demoModalTitle').textContent=d?'Edit demo':'Add demo';
+  document.getElementById('dm-name').value=d?.name||'';
+  document.getElementById('dm-category').value=d?.category||'Tournament System';
+  document.getElementById('dm-desc').value=d?.description||'';
+  document.getElementById('dm-url').value=d?.url||'';
+  document.getElementById('dm-price').value=d?.price||'';
+  document.getElementById('dm-img').value=d?.image||'';
+  document.getElementById('dm-tags').value=Array.isArray(d?.tags)?d.tags.join(', '):(d?.tags||'');
+  document.getElementById('dm-featured').value=d?.featured?String(d.featured):'false';
+  document.getElementById('dm-claimedby').value='';
+  document.getElementById('dm-notes').value='';
+  document.getElementById('modalPasteId').value='';
+  document.getElementById('demoIdPreview').textContent=d?.demoId||'Will be assigned on save';
+  // Restore image preview
+  restoreImagePreview(d?.image||'','dm-img-zone','dm-img-preview','dm-img-placeholder','dm-img-preview-img','dm-img');
+  const st=d?.status||'available';
+  document.getElementById('dm-status').value=st;
+  document.querySelectorAll('#demoStatusPills .status-pill').forEach(p=>p.classList.toggle('selected',p.dataset.val===st));
+  document.getElementById('dm-delete').style.display=d?'inline-flex':'none';
+  document.getElementById('dm-delete').onclick=()=>deleteDemo(id,true);
+  document.getElementById('demoModal').classList.add('open');
+
+  // Private fields (notes, claimedBy) live in a separate admin-only
+  // subcollection — fetch them separately after opening the modal so the
+  // rest of the form doesn't wait on this extra round trip.
+  if(id){
+    try{
+      const priv=await db.collection('demos').doc(id).collection('private').doc('info').get();
+      if(priv.exists && editingDemoId===id){ // guard against modal being reused for a different demo mid-fetch
+        document.getElementById('dm-claimedby').value=priv.data().claimedBy||'';
+        document.getElementById('dm-notes').value=priv.data().notes||'';
+      }
+    }catch(e){console.error('Failed to load private demo fields:',e);}
+  }
+}
+
+async function loadDemoById(){
+  const id=document.getElementById('pasteIdInput').value.trim();
+  if(!id){toast('Paste a demo ID first.','error');return;}
+  try{
+    let doc=null;
+    // try by demoId field first
+    const q=await db.collection('demos').where('demoId','==',id).limit(1).get();
+    if(!q.empty) doc={id:q.docs[0].id,...q.docs[0].data()};
+    else{
+      const d=await db.collection('demos').doc(id).get();
+      if(d.exists) doc={id:d.id,...d.data()};
+    }
+    if(!doc){toast('No demo found with that ID.','error');return;}
+    if(!allDemos.find(d=>d.id===doc.id)) allDemos.unshift(doc);
+    switchSection('demos');
+    openDemoModal(doc.id);
+    toast('Demo loaded.','success');
+  }catch(e){toast('Error: '+e.message,'error');}
+}
+
+async function loadDemoByIdInModal(){
+  const id=document.getElementById('modalPasteId').value.trim();
+  if(!id){toast('Paste a demo ID.','error');return;}
+  try{
+    let doc=null;
+    const q=await db.collection('demos').where('demoId','==',id).limit(1).get();
+    if(!q.empty) doc={id:q.docs[0].id,...q.docs[0].data()};
+    else{const d=await db.collection('demos').doc(id).get();if(d.exists)doc={id:d.id,...d.data()};}
+    if(!doc){toast('Not found.','error');return;}
+    if(!allDemos.find(d=>d.id===doc.id)) allDemos.unshift(doc);
+    openDemoModal(doc.id);
+    toast('Demo loaded.','success');
+  }catch(e){toast('Error: '+e.message,'error');}
+}
+
+document.getElementById('addDemoBtn').addEventListener('click',()=>openDemoModal(null));
+
+document.getElementById('dm-save').addEventListener('click',async()=>{
+  // Public fields — visible to anyone (demos/{id} has "allow read: if true").
+  const data={
+    name:       document.getElementById('dm-name').value.trim(),
+    category:   document.getElementById('dm-category').value,
+    description:document.getElementById('dm-desc').value.trim(),
+    url:        document.getElementById('dm-url').value.trim(),
+    price:      parseFloat(document.getElementById('dm-price').value)||0,
+    image:      document.getElementById('dm-img').value.trim(),
+    tags:       document.getElementById('dm-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+    status:     document.getElementById('dm-status').value||'available',
+    featured:   document.getElementById('dm-featured').value==='true',
+  };
+  // Private fields — admin-only, stored in demos/{id}/private/info, NEVER
+  // written to the public demo document.
+  const privateData={
+    claimedBy: document.getElementById('dm-claimedby').value.trim(),
+    notes:     document.getElementById('dm-notes').value.trim(),
+  };
+  if(!data.name){toast('Demo name is required.','error');return;}
+
+  let demoId = editingDemoId;
+  if(demoId){
+    await db.collection('demos').doc(demoId).update(data);
+    const idx=allDemos.findIndex(d=>d.id===demoId);
+    if(idx>-1)allDemos[idx]={...allDemos[idx],...data};
+  }else{
+    data.demoId=genDemoId();
+    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    const ref=db.collection('demos').doc(); // pre-generate ID so we can write the private subdoc too
+    demoId=ref.id;
+    await ref.set(data);
+    allDemos.unshift({id:demoId,...data});
+  }
+  await db.collection('demos').doc(demoId).collection('private').doc('info').set(privateData,{merge:true});
+  Object.assign(allDemos.find(d=>d.id===demoId)||{}, privateData);
+
+  toast(editingDemoId?'Demo updated.':`Demo added! ID: ${data.demoId}`,'success');
+  document.getElementById('demoModal').classList.remove('open');
+  filterDemos();loadOverview();loadSales();
+});
+
+function deleteDemo(id,fromModal=false){
+  confirmDlg('🗑️','Delete demo?','This will permanently remove this demo.',async()=>{
+    await db.collection('demos').doc(id).delete();
+    db.collection('demos').doc(id).collection('private').doc('info').delete().catch(()=>{}); // best-effort cleanup
+    allDemos=allDemos.filter(d=>d.id!==id);
+    if(fromModal)document.getElementById('demoModal').classList.remove('open');
+    filterDemos();toast('Demo deleted.','success');loadOverview();loadSales();
+  });
+}
+
+document.getElementById('demoSearch').addEventListener('input',filterDemos);
+document.getElementById('demoFilter').addEventListener('change',filterDemos);
+document.getElementById('demoCatFilter').addEventListener('change',filterDemos);
+
+// ─── REQUESTS ────────────────────────────────────
+// A request is a "demo request" if it carries a demo reference (from
+// demo.html); otherwise it's a "project request" (from request-form.html).
+function isDemoRequest(r){ return !!(r.demoId || r.demoFirestoreId); }
+
+let filteredReqsDemo=[], filteredReqsProject=[];
+let reqDemoPage=1, reqProjectPage=1;
+
+async function loadRequests(){
+  try{
+    const snap=await db.collection('requests').orderBy('createdAt','desc').get();
+    allRequests=snap.docs.map(d=>({id:d.id,...d.data()}));
+    refreshRequestBadges();
+    filterReqsDemo();
+    filterReqsProject();
+  }catch(e){
+    document.getElementById('reqDemoTableBody').innerHTML=`<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--slate);">No requests yet.</td></tr>`;
+    document.getElementById('reqProjectTableBody').innerHTML=`<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--slate);">No requests yet.</td></tr>`;
+  }
+}
+
+function refreshRequestBadges(){
+  const demoCount = allRequests.filter(isDemoRequest).length;
+  const projectCount = allRequests.length - demoCount;
+  document.getElementById('demoReqBadge').textContent = demoCount;
+  document.getElementById('projReqBadge').textContent = projectCount;
+}
+
+// Tab switching between Demo requests / Project requests
+document.getElementById('reqTabDemo').addEventListener('click', ()=>{
+  document.getElementById('reqTabDemo').classList.add('active');
+  document.getElementById('reqTabProject').classList.remove('active');
+  document.getElementById('reqPanelDemo').style.display='';
+  document.getElementById('reqPanelProject').style.display='none';
+});
+document.getElementById('reqTabProject').addEventListener('click', ()=>{
+  document.getElementById('reqTabProject').classList.add('active');
+  document.getElementById('reqTabDemo').classList.remove('active');
+  document.getElementById('reqPanelProject').style.display='';
+  document.getElementById('reqPanelDemo').style.display='none';
+});
+
+function filterReqsDemo(){
+  const q=document.getElementById('reqSearchDemo').value.toLowerCase();
+  const f=document.getElementById('reqFilterDemo').value;
+  filteredReqsDemo=allRequests.filter(r=>{
+    if(!isDemoRequest(r)) return false;
+    const mQ=!q||(r.name||'').toLowerCase().includes(q)||(r.email||'').toLowerCase().includes(q)||(r.demoName||'').toLowerCase().includes(q)||(r.demoId||'').toLowerCase().includes(q);
+    return mQ&&(!f||r.status===f);
+  });
+  reqDemoPage=1;renderReqsDemo();
+}
+
+// NOTE: name, email, demoName, demoId/demoFirestoreId, businessName, and
+// phone below all come from the public-facing request forms with no
+// server-side sanitization — every one is escaped before use.
+function renderReqsDemo(){
+  const start=(reqDemoPage-1)*PER.req;
+  const page=filteredReqsDemo.slice(start,start+PER.req);
+  const tb=document.getElementById('reqDemoTableBody');
+  if(!page.length){tb.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">No demo requests found.</td></tr>`;return;}
+  tb.innerHTML=page.map(r=>`
+    <tr>
+      <td><strong>${escapeHtml(r.name||'—')}</strong><br><span style="font-size:12px;color:var(--slate);">${escapeHtml(r.email||'')}</span></td>
+      <td><span class="demo-id-badge">${escapeHtml(r.demoId||r.demoFirestoreId||'—')}</span><br><span style="font-size:12px;color:var(--slate);">${escapeHtml(r.demoName||'—')}</span></td>
+      <td style="font-size:13px;color:var(--slate);">${escapeHtml(r.businessName||'—')}${r.phone?`<br>${escapeHtml(r.phone)}`:''}</td>
+      <td style="color:var(--slate);font-size:13px;">${fmtDate(r.createdAt)}</td>
+      <td>${badgeHtml(r.status||'new')}</td>
+      <td><div class="tbl-actions"><button class="tbl-btn" onclick="openReqDetail('${r.id}')">View</button><button class="tbl-btn danger" onclick="deleteReq('${r.id}')">Delete</button></div></td>
+    </tr>`).join('');
+  renderPag('reqDemoPagInfo','reqDemoPagBtns',filteredReqsDemo.length,reqDemoPage,PER.req,p=>{reqDemoPage=p;renderReqsDemo();});
+}
+
+function filterReqsProject(){
+  const q=document.getElementById('reqSearchProject').value.toLowerCase();
+  const f=document.getElementById('reqFilterProject').value;
+  filteredReqsProject=allRequests.filter(r=>{
+    if(isDemoRequest(r)) return false;
+    const mQ=!q||(r.name||'').toLowerCase().includes(q)||(r.email||'').toLowerCase().includes(q)||(r.plan||'').toLowerCase().includes(q);
+    return mQ&&(!f||r.status===f);
+  });
+  reqProjectPage=1;renderReqsProject();
+}
+
+// NOTE: name, email, plan, and maintenance below all come from the public
+// request-form.html with no server-side sanitization — escaped before use.
+function renderReqsProject(){
+  const start=(reqProjectPage-1)*PER.req;
+  const page=filteredReqsProject.slice(start,start+PER.req);
+  const tb=document.getElementById('reqProjectTableBody');
+  if(!page.length){tb.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">No project requests found.</td></tr>`;return;}
+  tb.innerHTML=page.map(r=>`
+    <tr>
+      <td><strong>${escapeHtml(r.name||'—')}</strong><br><span style="font-size:12px;color:var(--slate);">${escapeHtml(r.email||'')}</span></td>
+      <td style="font-size:13px;">${escapeHtml((r.plan||'—').replace(/-/g,' '))}</td>
+      <td style="font-size:13px;color:var(--slate);">${escapeHtml(r.maintenance||'—')}</td>
+      <td style="color:var(--slate);font-size:13px;">${fmtDate(r.createdAt)}</td>
+      <td>${badgeHtml(r.status||'new')}</td>
+      <td><div class="tbl-actions"><button class="tbl-btn" onclick="openReqDetail('${r.id}')">View</button><button class="tbl-btn danger" onclick="deleteReq('${r.id}')">Delete</button></div></td>
+    </tr>`).join('');
+  renderPag('reqProjectPagInfo','reqProjectPagBtns',filteredReqsProject.length,reqProjectPage,PER.req,p=>{reqProjectPage=p;renderReqsProject();});
+}
+
+// Best-guess starting sale amount so the admin isn't typing from scratch
+function guessSaleAmount(r){
+  if(r.saleAmountUSD!=null) return r.saleAmountUSD;
+  if(isDemoRequest(r)) return r.demoPrice||0;
+  const match = (r.plan||'').match(/\$([\d,]+(?:\.\d+)?)/);
+  return match ? parseFloat(match[1].replace(/,/g,'')) : 0;
+}
+
+// Uses textContent throughout (not innerHTML) — already XSS-safe as written.
+function openReqDetail(id){
+  const r=allRequests.find(x=>x.id===id);if(!r)return;
+  const isDemo = isDemoRequest(r);
+
+  document.getElementById('reqModalTitle').textContent = isDemo ? 'Demo request detail' : 'Project request detail';
+  document.getElementById('rd-name').textContent=r.name||'—';
+  document.getElementById('rd-email').textContent=r.email||'—';
+  document.getElementById('rd-date').textContent=fmtDate(r.createdAt);
+  document.getElementById('rd-type').textContent = isDemo ? '🎮 Demo request' : '📥 Project request';
+
+  document.getElementById('rd-demo-fields').style.display = isDemo ? 'block' : 'none';
+  document.getElementById('rd-project-fields').style.display = isDemo ? 'none' : 'block';
+
+  if(isDemo){
+    document.getElementById('rd-demo-name').textContent = r.demoName||'—';
+    document.getElementById('rd-demo-id').textContent = r.demoId||r.demoFirestoreId||'—';
+    document.getElementById('rd-biz').textContent = r.businessName||'—';
+    document.getElementById('rd-phone').textContent = r.phone||'—';
+  } else {
+    document.getElementById('rd-plan').textContent = (r.plan||'—').replace(/-/g,' ');
+    document.getElementById('rd-maintenance').textContent = r.maintenance||'—';
+  }
+
+  document.getElementById('rd-status').value=r.status||'new';
+  document.getElementById('rd-sale-amount').value = guessSaleAmount(r);
+  document.getElementById('rd-sale-amount-wrap').style.display = (r.status==='done') ? 'block' : 'none';
+
+  document.getElementById('reqModal').classList.add('open');
+
+  document.getElementById('rd-save').onclick=async()=>{
+    const st=document.getElementById('rd-status').value;
+    const update={status:st};
+    if(st==='done'){
+      update.saleAmountUSD = parseFloat(document.getElementById('rd-sale-amount').value)||0;
+      update.completedAt = firebase.firestore.FieldValue.serverTimestamp();
+    }
+    await db.collection('requests').doc(id).update(update);
+    Object.assign(r, update);
+    refreshRequestBadges();filterReqsDemo();filterReqsProject();
+    document.getElementById('reqModal').classList.remove('open');
+    toast('Status updated.','success');
+    loadOverview();loadSales();
+    if(document.getElementById('sec-sales').classList.contains('active')) buildSalesCharts();
+  };
+  document.getElementById('rd-delete').onclick=()=>deleteReq(id,true);
+}
+
+document.getElementById('rd-status').addEventListener('change', e=>{
+  document.getElementById('rd-sale-amount-wrap').style.display = (e.target.value==='done') ? 'block' : 'none';
+});
+
+function deleteReq(id,fromModal=false){
+  confirmDlg('🗑️','Delete request?','Permanently removes this request.',async()=>{
+    await db.collection('requests').doc(id).delete();
+    allRequests=allRequests.filter(r=>r.id!==id);
+    if(fromModal)document.getElementById('reqModal').classList.remove('open');
+    refreshRequestBadges();filterReqsDemo();filterReqsProject();
+    toast('Deleted.','success');loadOverview();loadSales();
+  });
+}
+
+document.getElementById('reqSearchDemo').addEventListener('input',filterReqsDemo);
+document.getElementById('reqFilterDemo').addEventListener('change',filterReqsDemo);
+document.getElementById('reqSearchProject').addEventListener('input',filterReqsProject);
+document.getElementById('reqFilterProject').addEventListener('change',filterReqsProject);
+
+// ─── SALES ───────────────────────────────────────
+// Sales are now driven entirely by requests marked "Done" (both demo
+// requests and project requests), each carrying a saleAmountUSD set when
+// the admin marks it done. Demos/projects themselves no longer drive sales.
+function fmtUSD(n){
+  const num=parseFloat(n)||0;
+  return num.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+}
+
+function getCompletedSales(){
+  const completed = allRequests.filter(r=>r.status==='done');
+  const demoSales = completed.filter(isDemoRequest);
+  const projectSales = completed.filter(r=>!isDemoRequest(r));
+  const sum = arr=>arr.reduce((s,r)=>s+(parseFloat(r.saleAmountUSD)||0),0);
+  return {
+    completed, demoSales, projectSales,
+    total: sum(completed), demoTotal: sum(demoSales), projectTotal: sum(projectSales)
+  };
+}
+
+async function loadSales(){
+  const {completed, demoSales, projectSales, total, demoTotal, projectTotal} = getCompletedSales();
+
+  document.getElementById('sales-total').textContent=fmtUSD(total);
+  document.getElementById('sales-demo-count').textContent=demoSales.length;
+  document.getElementById('sales-demo-val').textContent='$'+fmtUSD(demoTotal);
+  document.getElementById('sales-project-count').textContent=projectSales.length;
+  document.getElementById('sales-project-val').textContent='$'+fmtUSD(projectTotal);
+
+  const q=document.getElementById('salesSearch')?.value.toLowerCase()||'';
+  const filtered=completed.filter(r=>!q||(r.name||'').toLowerCase().includes(q)||(r.demoName||'').toLowerCase().includes(q)||(r.plan||'').toLowerCase().includes(q));
+  const filteredTotal=filtered.reduce((s,r)=>s+(parseFloat(r.saleAmountUSD)||0),0);
+  document.getElementById('salesTotalShown').textContent='$'+fmtUSD(filteredTotal);
+
+  // name, email, demoName, demoId/demoFirestoreId, plan all originate from
+  // public request forms — escaped before use, same as the requests tables.
+  const tb=document.getElementById('salesTableBody');
+  if(!filtered.length){tb.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--slate);">No completed requests yet.</td></tr>`;return;}
+  tb.innerHTML=filtered.map(r=>{
+    const isDemo=isDemoRequest(r);
+    const item = isDemo ? `${escapeHtml(r.demoName||'—')} <span class="demo-id-badge">${escapeHtml(r.demoId||r.demoFirestoreId||'')}</span>` : escapeHtml((r.plan||'—').replace(/-/g,' '));
+    const completedDate = r.completedAt||r.createdAt;
+    return `
+    <tr>
+      <td>${isDemo?'🎮 Demo':'📥 Project'}</td>
+      <td><strong>${escapeHtml(r.name||'—')}</strong><br><span style="font-size:12px;color:var(--slate);">${escapeHtml(r.email||'')}</span></td>
+      <td style="font-size:13px;color:var(--slate);">${item}</td>
+      <td><strong style="color:var(--green);">$${fmtUSD(r.saleAmountUSD)}</strong></td>
+      <td style="font-size:13px;color:var(--slate);">${fmtDate(completedDate)}</td>
+    </tr>`;
+  }).join('');
+}
+
+document.getElementById('salesSearch')?.addEventListener('input',loadSales);
+
+function buildSalesCharts(){
+  const {completed} = getCompletedSales();
+
+  // Revenue by category — demoCategory for demo requests, plan name for project requests
+  const catMap={};
+  completed.forEach(r=>{
+    const c = isDemoRequest(r) ? (r.demoCategory||'Other') : (r.plan||'Other').replace(/-/g,' ');
+    catMap[c]=(catMap[c]||0)+(parseFloat(r.saleAmountUSD)||0);
+  });
+  const catKeys=Object.keys(catMap);
+  if(chartSalesCat)chartSalesCat.destroy();
+  chartSalesCat=new Chart(document.getElementById('chartSalesCat'),{
+    type:'bar',
+    data:{labels:catKeys.length?catKeys:['No data'],datasets:[{label:'USD',data:catKeys.length?catKeys.map(k=>catMap[k]):[0],backgroundColor:'rgba(22,163,74,.7)',borderRadius:6}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v.toLocaleString()}}},responsive:true,maintainAspectRatio:false}
+  });
+
+  // Request pipeline — status counts across ALL requests (demo + project)
+  const statuses=['new','pending','done','cancelled'];
+  const sCounts=statuses.map(s=>allRequests.filter(r=>(r.status||'new')===s).length);
+  if(chartPipeline)chartPipeline.destroy();
+  chartPipeline=new Chart(document.getElementById('chartPipeline'),{
+    type:'doughnut',
+    data:{labels:['New','Pending','Done','Cancelled'],datasets:[{data:sCounts,backgroundColor:['#2563eb','#d97706','#16a34a','#dc2626'],borderWidth:2,borderColor:'#fff'}]},
+    options:{plugins:{legend:{position:'bottom',labels:{font:{size:12},padding:12}}},cutout:'60%',responsive:true,maintainAspectRatio:false}
+  });
+}
+
+// ─── PROJECTS ────────────────────────────────────
+// Note: this collection is only ever written by this admin panel (not by
+// public forms), so it's lower risk — escaped anyway for consistency.
+async function loadProjects(){
+  try{
+    const snap=await db.collection('projects').orderBy('createdAt','desc').get();
+    allProjects=snap.docs.map(d=>({id:d.id,...d.data()}));
+    filterProjects();
+  }catch(e){document.getElementById('projTableBody').innerHTML=`<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--slate);">No projects yet.</td></tr>`;}
+}
+
+function filterProjects(){
+  const q=document.getElementById('projSearch').value.toLowerCase();
+  filteredProjs=allProjects.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q));
+  projPage=1;renderProjects();
+}
+
+function renderProjects(){
+  const start=(projPage-1)*PER.proj;
+  const page=filteredProjs.slice(start,start+PER.proj);
+  const tb=document.getElementById('projTableBody');
+  if(!page.length){tb.innerHTML=`<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">No projects.</td></tr>`;return;}
+  tb.innerHTML=page.map(p=>`
+    <tr>
+      <td><strong>${escapeHtml(p.name||'—')}</strong></td>
+      <td style="font-size:13px;color:var(--slate);">${escapeHtml(p.category||'—')}</td>
+      <td><strong>GHS ${fmtGHS(p.price)}</strong></td>
+      <td><a href="${safeUrl(p.url)||'#'}" target="_blank" style="color:var(--blue);font-size:13px;">${p.url?escapeHtml(p.url.replace('https://','').slice(0,30))+'…':'—'}</a></td>
+      <td>${badgeHtml(p.status||'draft')}</td>
+      <td>
+        <div class="tbl-actions">
+          <button class="tbl-btn" onclick="openProjModal('${p.id}')">Edit</button>
+          <button class="tbl-btn danger" onclick="deleteProject('${p.id}')">Del</button>
+        </div>
+      </td>
+    </tr>`).join('');
+  renderPag('projPagInfo','projPagBtns',filteredProjs.length,projPage,PER.proj,p=>{projPage=p;renderProjects();});
+}
+
+function openProjModal(id){
+  editingProjId=id||null;
+  const p=id?allProjects.find(x=>x.id===id):null;
+  document.getElementById('projModalTitle').textContent=p?'Edit project':'Add project';
+  document.getElementById('pm-name').value=p?.name||'';
+  document.getElementById('pm-category').value=p?.category||'Tournament System';
+  document.getElementById('pm-desc').value=p?.description||'';
+  document.getElementById('pm-url').value=p?.url||'';
+  document.getElementById('pm-status').value=p?.status||'draft';
+  document.getElementById('pm-price').value=p?.price||'';
+  // Restore image preview
+  restoreImagePreview(p?.image||'','pm-img-zone','pm-img-preview','pm-img-placeholder','pm-img-preview-img','pm-img');
+  document.getElementById('projectModal').classList.add('open');
+}
+
+document.getElementById('addProjectBtn').addEventListener('click',()=>openProjModal(null));
+document.getElementById('pm-save').addEventListener('click',async()=>{
+  const data={
+    name:document.getElementById('pm-name').value.trim(),
+    category:document.getElementById('pm-category').value,
+    description:document.getElementById('pm-desc').value.trim(),
+    url:document.getElementById('pm-url').value.trim(),
+    image:document.getElementById('pm-img').value.trim(),
+    status:document.getElementById('pm-status').value,
+    price:parseFloat(document.getElementById('pm-price').value)||0
+  };
+  if(!data.name){toast('Name required.','error');return;}
+  if(editingProjId){
+    await db.collection('projects').doc(editingProjId).update(data);
+    const idx=allProjects.findIndex(p=>p.id===editingProjId);
+    if(idx>-1)allProjects[idx]={...allProjects[idx],...data};
+    toast('Project updated.','success');
+  }else{
+    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    const ref=await db.collection('projects').add(data);
+    allProjects.unshift({id:ref.id,...data});
+    toast('Project added.','success');
+  }
+  document.getElementById('projectModal').classList.remove('open');
+  filterProjects();loadOverview();loadSales();
+});
+
+function deleteProject(id){
+  confirmDlg('🗑️','Delete project?','Permanently removed.',async()=>{
+    await db.collection('projects').doc(id).delete();
+    allProjects=allProjects.filter(p=>p.id!==id);filterProjects();toast('Deleted.','success');loadOverview();loadSales();
+  });
+}
+document.getElementById('projSearch').addEventListener('input',filterProjects);
+
+// ─── USERS (Firebase Auth via Firestore mirror) ──
+async function loadUsers(){
+  try{
+    const snap=await db.collection('users').orderBy('createdAt','desc').get();
+    allUsers=snap.docs.map(d=>({id:d.id,...d.data()}));
+    filterUsers();
+    buildUserCharts();
+  }catch(e){document.getElementById('userTableBody').innerHTML=`<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--slate);">No users collection found. Make sure your auth flow writes to Firestore.</td></tr>`;}
+}
+
+function filterUsers(){
+  const q=document.getElementById('userSearch').value.toLowerCase();
+  const f=document.getElementById('userFilter').value;
+  const pf=document.getElementById('userProvFilter').value;
+  filteredUsers=allUsers.filter(u=>{
+    const mQ=!q||(u.name||'').toLowerCase().includes(q)||(u.email||'').toLowerCase().includes(q);
+    const mF=!f||(u.role||'user')===f;
+    const mP=!pf||(u.provider||'password')===pf;
+    return mQ&&mF&&mP;
+  });
+  userPage=1;renderUsers();
+}
+
+// name, photoURL come from the user's Google profile, which the user
+// themselves (or Google) controls — escaped/validated before use.
+function renderUsers(){
+  const start = (userPage - 1) * PER.user;
+  const page = filteredUsers.slice(start, start + PER.user);
+  const tb = document.getElementById('userTableBody');
+  
+  if (!page.length) {
+    tb.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--slate);">No users found.</td></tr>`;
+    return;
+  }
+  
+  tb.innerHTML = page.map(u => {
+    const isGoogle = (u.provider || '') === 'google' || u.photoURL;
+    const safePhoto = safeUrl(u.photoURL);
+    const initial = escapeHtml((u.name || u.email || '?').charAt(0).toUpperCase());
+    const avatar = safePhoto
+      ? `<img src="${safePhoto}" class="u-photo" onerror="this.outerHTML='<div class=u-avatar>${initial}</div>'">`
+      : `<div class="u-avatar">${initial}</div>`;
+      
+    return `<tr>
+      <td><div style="display:flex;align-items:center;gap:10px;">${avatar}<strong>${escapeHtml(u.name || '—')}</strong></div></td>
+      <td style="font-size:13px;color:var(--slate);">${escapeHtml(u.email || '—')}</td>
+      <td><span style="font-size:12px;background:${isGoogle ? 'rgba(234,67,53,.1)' : 'rgba(37,99,235,.08)'};color:${isGoogle ? '#ea4335' : 'var(--blue)'};padding:3px 9px;border-radius:999px;font-weight:600;">${isGoogle ? '🔵 Google' : '📧 Email'}</span></td>
+      <td style="font-size:13px;color:var(--slate);">${fmtDate(u.createdAt)}</td>
+      <td>${badgeHtml(u.role || 'user')}</td>
+      <td><div class="tbl-actions"><button class="tbl-btn" onclick="toggleRole('${u.id}','${u.role || 'user'}')">${(u.role || 'user') === 'admin' ? 'Remove admin' : 'Make admin'}</button><button class="tbl-btn danger" onclick="deleteUser('${u.id}')">Delete</button></div></td>
+    </tr>`;
+  }).join('');
+  
+  renderPag('userPagInfo', 'userPagBtns', filteredUsers.length, userPage, PER.user, p => { userPage = p; renderUsers(); });
+}
+
+function buildUserCharts(){
+  if(!allUsers.length)return;
+  const adminCount=allUsers.filter(u=>u.role==='admin').length;
+  const userCount=allUsers.length-adminCount;
+  const googleCount=allUsers.filter(u=>u.provider==='google'||u.photoURL).length;
+  const emailCount=allUsers.length-googleCount;
+
+  if(chartUserRole)chartUserRole.destroy();
+  chartUserRole=new Chart(document.getElementById('chartUserRole'),{
+    type:'doughnut',
+    data:{labels:['Users','Admins','Google auth','Email auth'],datasets:[{data:[userCount,adminCount,googleCount,emailCount],backgroundColor:['#2563eb','#dc2626','#ea4335','#38bdf8'],borderWidth:2,borderColor:'#fff'}]},
+    options:{plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:10}}},cutout:'60%',responsive:true,maintainAspectRatio:false}
+  });
+
+  // Registrations by month
+  const months={};
+  allUsers.forEach(u=>{
+    if(!u.createdAt)return;
+    const dt=u.createdAt.toDate?u.createdAt.toDate():new Date(u.createdAt);
+    const k=dt.toLocaleDateString('en-GB',{month:'short',year:'2-digit'});
+    months[k]=(months[k]||0)+1;
+  });
+  const mk=Object.keys(months).slice(-8);
+  if(chartUserTime)chartUserTime.destroy();
+  chartUserTime=new Chart(document.getElementById('chartUserTime'),{
+    type:'line',
+    data:{labels:mk.length?mk:['No data'],datasets:[{label:'New users',data:mk.length?mk.map(k=>months[k]):[0],borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.1)',fill:true,tension:.4,pointRadius:4}]},
+    options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}},responsive:true,maintainAspectRatio:false}
+  });
+}
+
+function toggleRole(id,current){
+  const u = allUsers.find(x=>x.id===id);
+  const email = u?.email || '(unknown email)';
+  const makingAdmin = current !== 'admin';
+  const command = `node manageAdmin.js ${makingAdmin ? 'grant' : 'revoke'} ${email}`;
+
+  navigator.clipboard?.writeText(command).catch(()=>{});
+
+  confirmDlg(
+    makingAdmin ? '🔑' : '🚫',
+    makingAdmin ? 'Grant admin access' : 'Remove admin access',
+    `Role changes now happen via a local script, not this button (see chat for why). Run this command on your computer:\n\n${command}\n\n(Copied to your clipboard.) They'll need to sign out and back in afterward. Click OK once you've run it to refresh this list.`,
+    () => { loadUsers(); }
+  );
+}
+
+// Note: this removes the Firestore mirror document only. It does NOT
+// delete the underlying Firebase Auth account — that requires the Admin
+// SDK server-side. The person can still log in afterward with no profile.
+function deleteUser(id){
+  confirmDlg('🗑️','Delete user?','Removes their Firestore record. This does NOT delete their Firebase Auth login — they can still sign in afterward with no profile.',async()=>{
+    await db.collection('users').doc(id).delete();
+    allUsers=allUsers.filter(u=>u.id!==id);filterUsers();toast('Deleted.','success');
+  });
+}
+
+document.getElementById('userSearch').addEventListener('input',filterUsers);
+document.getElementById('userFilter').addEventListener('change',filterUsers);
+document.getElementById('userProvFilter').addEventListener('change',filterUsers);
+
+// ─── CLIENTS ─────────────────────────────────────
+// Note: this collection is only ever written by this admin panel (not by
+// public forms), so it's lower risk — escaped anyway for consistency.
+async function loadClients(){
+  try{
+    const snap=await db.collection('clients').orderBy('createdAt','desc').get();
+    allClients=snap.docs.map(d=>({id:d.id,...d.data()}));
+    filterClients();
+    updateClientStats();
+  }catch(e){document.getElementById('clientTableBody').innerHTML=`<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--slate);">No clients yet. Add your first client.</td></tr>`;}
+}
+
+function updateClientStats(){
+  const maint=allClients.filter(c=>c.status==='maintenance').length;
+  const warn=allClients.filter(c=>c.status==='paused'||c.status==='inactive').length;
+  document.getElementById('cl-maint').textContent=maint;
+  document.getElementById('cl-total').textContent=allClients.length;
+  document.getElementById('cl-warn').textContent=warn;
+  document.getElementById('maintBadge').textContent=maint;
+  document.getElementById('ov-maint').textContent=maint;
+  document.getElementById('ov-clients').textContent=allClients.length;
+}
+
+function filterClients(){
+  const q=document.getElementById('clientSearch').value.toLowerCase();
+  const f=document.getElementById('clientFilter').value;
+  filteredClients=allClients.filter(c=>{
+    const mQ=!q||(c.name||'').toLowerCase().includes(q)||(c.company||'').toLowerCase().includes(q)||(c.website||'').toLowerCase().includes(q);
+    const mF=!f||(c.status||'active')===f;
+    return mQ&&mF;
+  });
+  clientPage=1;renderClients();
+}
+
+function renderClients(){
+  const start=(clientPage-1)*PER.client;
+  const page=filteredClients.slice(start,start+PER.client);
+  const tb=document.getElementById('clientTableBody');
+  if(!page.length){tb.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--slate);">No clients found.</td></tr>`;return;}
+  tb.innerHTML=page.map(c=>{
+    const isMaint=c.status==='maintenance';
+    const isPaused=c.status==='paused';
+    const maintDot=isMaint?'maint-on':isPaused?'maint-warn':'maint-off';
+    const site = safeUrl(c.website);
+    return`<tr>
+      <td>
+        <strong>${escapeHtml(c.name||'—')}</strong>
+        ${c.company?`<br><span style="font-size:12px;color:var(--slate);">${escapeHtml(c.company)}</span>`:''}
+        ${c.email?`<br><span style="font-size:12px;color:var(--slate);">${escapeHtml(c.email)}</span>`:''}
+      </td>
+      <td>
+        ${site?`<a href="${site}" target="_blank" style="color:var(--blue);font-size:13px;">${escapeHtml(c.website.replace('https://','').slice(0,28))}</a>`:'<span style="color:var(--slate);">—</span>'}
+      </td>
+      <td style="font-size:13px;">${escapeHtml(c.purchased||'—')}</td>
+      <td><strong style="color:var(--green);">GHS ${fmtGHS(c.price)}</strong></td>
+      <td>
+        <div style="display:flex;align-items:center;">
+          <span class="maint-dot ${maintDot}"></span>
+          <span style="font-size:13px;">${isMaint?'Active':isPaused?'Paused':'Off'}</span>
+          ${c.maintenancePlan?`<span style="margin-left:6px;font-size:11px;color:var(--slate);">(${escapeHtml(c.maintenancePlan)})</span>`:''}
+        </div>
+        ${c.renewalDate?`<div style="font-size:11px;color:var(--slate);margin-top:2px;">Renews ${escapeHtml(c.renewalDate)}</div>`:''}
+      </td>
+      <td>${badgeHtml(c.status||'active')}</td>
+      <td><div class="tbl-actions"><button class="tbl-btn" onclick="openClientModal('${c.id}')">Edit</button><button class="tbl-btn teal" onclick="toggleMaint('${c.id}','${c.status||'active'}')">${isMaint?'Pause':'Maint.'}</button><button class="tbl-btn danger" onclick="deleteClient('${c.id}')">Del</button></div></td>
+    </tr>`;
+  }).join('');
+  renderPag('clientPagInfo','clientPagBtns',filteredClients.length,clientPage,PER.client,p=>{clientPage=p;renderClients();});
+}
+
+async function toggleMaint(id,current){
+  const ns=current==='maintenance'?'paused':'maintenance';
+  await db.collection('clients').doc(id).update({status:ns});
+  const c=allClients.find(x=>x.id===id);if(c)c.status=ns;
+  filterClients();updateClientStats();toast(`Client set to ${ns}.`,'success');
+}
+
+function openClientModal(id){
+  editingClientId=id||null;
+  const c=id?allClients.find(x=>x.id===id):null;
+  document.getElementById('clientModalTitle').textContent=c?'Edit client':'Add client';
+  document.getElementById('cl-name').value=c?.name||'';
+  document.getElementById('cl-email').value=c?.email||'';
+  document.getElementById('cl-phone').value=c?.phone||'';
+  document.getElementById('cl-company').value=c?.company||'';
+  document.getElementById('cl-website').value=c?.website||'';
+  document.getElementById('cl-purchased').value=c?.purchased||'';
+  document.getElementById('cl-price').value=c?.price||'';
+  document.getElementById('cl-date').value=c?.purchaseDate||'';
+  document.getElementById('cl-status').value=c?.status||'active';
+  document.getElementById('cl-plan').value=c?.maintenancePlan||'';
+  document.getElementById('cl-renewal').value=c?.renewalDate||'';
+  document.getElementById('cl-notes').value=c?.notes||'';
+  document.getElementById('cl-delete').style.display=c?'inline-flex':'none';
+  document.getElementById('cl-delete').onclick=()=>deleteClient(id,true);
+  document.getElementById('clientModal').classList.add('open');
+}
+
+document.getElementById('addClientBtn').addEventListener('click',()=>openClientModal(null));
+
+document.getElementById('cl-save').addEventListener('click',async()=>{
+  const data={
+    name:document.getElementById('cl-name').value.trim(),
+    email:document.getElementById('cl-email').value.trim(),
+    phone:document.getElementById('cl-phone').value.trim(),
+    company:document.getElementById('cl-company').value.trim(),
+    website:document.getElementById('cl-website').value.trim(),
+    purchased:document.getElementById('cl-purchased').value.trim(),
+    price:parseFloat(document.getElementById('cl-price').value)||0,
+    purchaseDate:document.getElementById('cl-date').value,
+    status:document.getElementById('cl-status').value,
+    maintenancePlan:document.getElementById('cl-plan').value,
+    renewalDate:document.getElementById('cl-renewal').value,
+    notes:document.getElementById('cl-notes').value.trim(),
+  };
+  if(!data.name){toast('Client name required.','error');return;}
+  if(editingClientId){
+    await db.collection('clients').doc(editingClientId).update(data);
+    const idx=allClients.findIndex(c=>c.id===editingClientId);
+    if(idx>-1)allClients[idx]={...allClients[idx],...data};
+    toast('Client updated.','success');
+  }else{
+    data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    const ref=await db.collection('clients').add(data);
+    allClients.unshift({id:ref.id,...data});
+    toast('Client added.','success');
+  }
+  document.getElementById('clientModal').classList.remove('open');
+  filterClients();updateClientStats();loadOverview();
+});
+
+function deleteClient(id,fromModal=false){
+  confirmDlg('🗑️','Delete client?','Removes all their data.',async()=>{
+    await db.collection('clients').doc(id).delete();
+    allClients=allClients.filter(c=>c.id!==id);
+    if(fromModal)document.getElementById('clientModal').classList.remove('open');
+    filterClients();updateClientStats();toast('Client deleted.','success');loadOverview();
+  });
+}
+
+document.getElementById('clientSearch').addEventListener('input',filterClients);
+document.getElementById('clientFilter').addEventListener('change',filterClients);
+
+// ─── PAGINATION ───────────────────────────────────
+function renderPag(infoId,btnsId,total,current,perPage,onPage){
+  const tp=Math.ceil(total/perPage)||1;
+  const s=Math.min((current-1)*perPage+1,total),e=Math.min(current*perPage,total);
+  document.getElementById(infoId).textContent=total?`Showing ${s}–${e} of ${total}`:'No results';
+  const btns=document.getElementById(btnsId);btns.innerHTML='';
+  const range=[];
+  for(let i=1;i<=tp;i++){if(i===1||i===tp||Math.abs(i-current)<=1)range.push(i);else if(range[range.length-1]!=='…')range.push('…');}
+  range.forEach(p=>{
+    const b=document.createElement('button');
+    b.className='page-btn'+(p===current?' active':'');
+    b.textContent=p;
+    if(p!=='…')b.addEventListener('click',()=>onPage(p));else b.disabled=true;
+    btns.appendChild(b);
+  });
+}
+
+// ─── CLOUDINARY UPLOAD ─────────────────────────
+const CLOUDINARY_CLOUD = 'du3gys4ii';
+const CLOUDINARY_PRESET = 'Hamza Solutions';
+const CLOUDINARY_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`;
+
+function triggerUpload(fileInputId) {
+  document.getElementById(fileInputId).click();
+}
+
+async function handleFileSelect(input, zoneId, previewWrapId, placeholderId, progressId, progFillId, progTxtId, previewImgId, hiddenInputId) {
+  const file = input.files[0];
+  if (!file) return;
+
+  // Validate size (10MB max)
+  if (file.size > 10 * 1024 * 1024) {
+    toast('Image must be under 10MB.', 'error');
+    input.value = '';
+    return;
+  }
+
+  // Show progress, hide placeholder
+  const zone = document.getElementById(zoneId);
+  const placeholder = document.getElementById(placeholderId);
+  const progress = document.getElementById(progressId);
+  const progFill = document.getElementById(progFillId);
+  const progTxt = document.getElementById(progTxtId);
+  const previewWrap = document.getElementById(previewWrapId);
+
+  zone.classList.add('uploading');
+  placeholder.style.display = 'none';
+  previewWrap.style.display = 'none';
+  progress.style.display = 'flex';
+  progFill.style.width = '0%';
+  progTxt.textContent = 'Uploading…';
+
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', CLOUDINARY_PRESET);
+    formData.append('folder', 'hamza-solutions');
+
+    // Use XMLHttpRequest for real progress tracking
+    const url = await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', CLOUDINARY_URL);
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 90);
+          progFill.style.width = pct + '%';
+          progTxt.textContent = `Uploading… ${pct}%`;
+        }
+      };
+
+      xhr.onload = () => {
+        if (xhr.status === 200) {
+          const res = JSON.parse(xhr.responseText);
+          resolve(res.secure_url);
+        } else {
+          const err = JSON.parse(xhr.responseText);
+          reject(new Error(err.error?.message || 'Upload failed'));
+        }
+      };
+
+      xhr.onerror = () => reject(new Error('Network error during upload'));
+      xhr.send(formData);
+    });
+
+    // Success — fill hidden input and show preview
+    progFill.style.width = '100%';
+    progTxt.textContent = '✓ Uploaded!';
+
+    document.getElementById(hiddenInputId).value = url;
+    document.getElementById(previewImgId).src = url;
+
+    setTimeout(() => {
+      progress.style.display = 'none';
+      previewWrap.style.display = 'block';
+      zone.classList.remove('uploading', 'has-image');
+      zone.classList.add('has-image');
+    }, 400);
+
+    toast('Image uploaded successfully!', 'success');
+
+  } catch (err) {
+    console.error('Cloudinary upload error:', err);
+    progress.style.display = 'none';
+    placeholder.style.display = 'flex';
+    zone.classList.remove('uploading');
+    input.value = '';
+    toast('Upload failed: ' + err.message, 'error');
+  }
+}
+
+function clearImage(zoneId, previewWrapId, placeholderId, hiddenInputId) {
+  document.getElementById(zoneId).classList.remove('has-image');
+  document.getElementById(previewWrapId).style.display = 'none';
+  document.getElementById(placeholderId).style.display = 'flex';
+  document.getElementById(hiddenInputId).value = '';
+  // Reset the file input so same file can be re-selected
+  const zone = document.getElementById(zoneId);
+  const fileInput = zone.querySelector('input[type="file"]');
+  if (fileInput) fileInput.value = '';
+}
+
+function restoreImagePreview(url, zoneId, previewWrapId, placeholderId, previewImgId, hiddenInputId) {
+  if (url) {
+    document.getElementById(hiddenInputId).value = url;
+    document.getElementById(previewImgId).src = url;
+    document.getElementById(previewWrapId).style.display = 'block';
+    document.getElementById(placeholderId).style.display = 'none';
+    document.getElementById(zoneId).classList.add('has-image');
+  } else {
+    clearImage(zoneId, previewWrapId, placeholderId, hiddenInputId);
+  }
+}
+
+// ─── EXPOSE & BOOT ───────────────────────────────
+window.openDemoModal=openDemoModal;
+window.deleteDemo=deleteDemo;
+window.quickStatus=quickStatus;
+window.loadDemoById=loadDemoById;
+window.loadDemoByIdInModal=loadDemoByIdInModal;
+window.openReqDetail=openReqDetail;
+window.deleteReq=deleteReq;
+window.openProjModal=openProjModal;
+window.deleteProject=deleteProject;
+window.toggleRole=toggleRole;
+window.deleteUser=deleteUser;
+window.openClientModal=openClientModal;
+window.deleteClient=deleteClient;
+window.toggleMaint=toggleMaint;
+window.triggerUpload=triggerUpload;
+window.handleFileSelect=handleFileSelect;
+window.clearImage=clearImage;
+
+// Boot — load everything, but only once auth confirms this user is an admin
+async function bootDashboard(){
+  await loadOverview();
+  loadDemos();
+  loadRequests();
+  loadProjects();
+  loadUsers();
+  loadClients();
+  loadSales();
+}
+</script>
+</body>
+</html>

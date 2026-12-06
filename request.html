@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="images/Hamza Solutions LOgo.png">
+<title>Request Form — Hamza Solutions</title>
+<link rel="stylesheet" href="fonts.css">
+
+<style>
+:root {
+  /* Colors */
+  --navy: #0a1628;
+  --navy-2: #0f2138;
+  --blue: #2563eb;
+  --blue-light: #5b9dff;
+  --cyan: #38bdf8;
+
+  --white: #ffffff;
+  --ice: #f3f7ff;
+  --ink: #0f1b2d;
+  --slate: #5c6b85;
+  --line: #e3eaf7;
+
+
+  /* Typography */
+  --display: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+  --mono: "JetBrains Mono", monospace;
+
+
+  /* Request Form */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --shadow-sm: 0 4px 12px rgba(10, 22, 40, 0.06);
+  --shadow-md: 0 12px 30px rgba(10, 22, 40, 0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--body);background:var(--white);color:var(--ink);overflow-x:hidden;}
+.container{max-width:1200px;margin:0 auto;padding:0 32px;}
+::selection{background:var(--blue);color:#fff;}
+
+/* HERO */
+.req-hero{padding:140px 0 60px;background:radial-gradient(ellipse 900px 600px at 85% -10%,rgba(56,189,248,.35),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;text-align:center;}
+.req-hero .tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);}
+.req-hero h1{font-family:var(--display);font-size:clamp(32px,4.5vw,54px);margin-top:12px;margin-bottom:10px;letter-spacing:-0.02em;}
+.req-hero p{color:#aebcd6;font-size:15px;max-width:520px;margin:0 auto;}
+
+/* SECTION */
+.req-section{background:var(--ice);padding:80px 0 100px;}
+
+/* WRAPPER */
+.req-wrap{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px;box-shadow:0 24px 60px -20px rgba(15,27,45,.12);}
+
+/* PLAN BANNER */
+.plan-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-radius:14px;margin-bottom:32px;background:linear-gradient(100deg,rgba(37,99,235,.08),rgba(56,189,248,.08));border:1px solid rgba(37,99,235,.2);}
+.plan-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;}
+.plan-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);font-weight:600;}
+.plan-name{font-family:var(--display);font-size:16px;font-weight:700;color:var(--ink);}
+.plan-change{font-size:13px;color:var(--blue);background:none;border:none;cursor:pointer;text-decoration:underline;}
+
+/* FORM */
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.form-group label .req{color:var(--blue);}
+.form-control{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;font-family:var(--body);outline:none;background:#fff;color:var(--ink);transition:.25s ease;}
+.form-control:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+.form-control.field-error{border-color:#dc2626;background:#fff6f6;}
+.form-control.field-error:focus{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.12);}
+.field-error-msg{display:none;color:#dc2626;font-size:12.5px;margin-top:6px;}
+.form-group.has-error .field-error-msg{display:block;}
+.form-group.has-error label{color:#dc2626;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+/* ADDON BOX */
+.addon-box{background:#0f2138;color:#fff;padding:22px;border-radius:12px;margin-top:20px;border:1px solid rgba(255,255,255,.12);}
+.addon-box h3{margin-bottom:10px;color:#fff;}
+.addon-desc{opacity:.85;margin-bottom:15px;color:#fff;}
+.addon-option{display:block;margin-bottom:10px;cursor:pointer;color:#fff;font-size:.95rem;}
+.addon-option input{margin-right:8px;}
+.addon-note{margin-top:12px;font-size:.9rem;opacity:.75;color:#fff;}
+.addon-box:hover{border-color:rgba(255,255,255,.25);transition:.3s ease;}
+
+/* PROJECT TYPE DROPDOWN */
+#projectType{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(15,33,56,.25);background:#fff;color:#0f2138;font-size:14px;font-weight:500;outline:none;cursor:pointer;transition:.25s ease;}
+#projectType:focus{border-color:#0f2138;box-shadow:0 0 0 3px rgba(15,33,56,.15);}
+#projectType:hover{border-color:rgba(15,33,56,.4);}
+#projectType optgroup{font-weight:700;color:#0f2138;background:#f5f7fb;}
+#projectType option{color:#0f2138;font-size:14px;}
+#projectType option[value=""]{color:#888;}
+
+/* BUTTON */
+.req-submit{margin-top:28px;}
+.btn-submit{width:100%;padding:15px;border:none;border-radius:12px;cursor:pointer;font-size:16px;font-weight:600;color:#fff;background:linear-gradient(100deg,var(--blue),var(--cyan));box-shadow:0 12px 30px -12px rgba(37,99,235,.6);transition:.25s ease;}
+.btn-submit:hover{transform:translateY(-3px);box-shadow:0 18px 40px -14px rgba(56,189,248,.6);}
+.req-note{margin-top:12px;font-size:12.5px;color:var(--slate);text-align:center;}
+
+/* SUCCESS */
+.success-screen{display:none;text-align:center;padding:30px 10px;}
+.success-icon{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;box-shadow:0 18px 40px -14px rgba(37,99,235,.5);}
+.success-screen h2{font-family:var(--display);font-size:26px;margin-bottom:10px;}
+.success-screen p{color:var(--slate);font-size:15px;max-width:420px;margin:0 auto 18px;line-height:1.6;}
+.success-screen a{color:var(--blue);font-weight:600;text-decoration:none;}
+
+/* FOOTER */
+.request-footer{margin-top:50px;padding:25px 0;border-top:1px solid rgba(15,33,56,.1);text-align:center;color:rgba(15,33,56,.75);}
+.request-footer .footer-brand{margin-bottom:15px;}
+.request-footer .logo-icon{height:35px;margin-bottom:10px;}
+.request-footer p{font-size:13px;max-width:500px;margin:0 auto;}
+.footer-bottom{font-size:12px;margin-top:10px;}
+.footer-bottom span{display:block;margin:3px 0;}
+
+@media(max-width:720px){
+  .req-wrap{padding:26px;}
+  .form-row{grid-template-columns:1fr;}
+  .plan-banner{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="req-hero">
+  <div class="container">
+    <span class="tag">START A PROJECT</span>
+    <h1>Tell us what you need</h1>
+    <p>Fill in the form below — we'll get back to you within 24 hours.</p>
+  </div>
+</section>
+
+<!-- FORM SECTION -->
+<section class="req-section">
+  <div class="container">
+    <div class="req-wrap">
+
+      <!-- FORM -->
+      <div id="formScreen">
+
+     
+<!-- Project Type -->
+<div class="form-group" id="fg-projectType">
+  <label for="projectType">Project Type *</label>
+
+  <select class="form-control" id="projectType" name="projectType" required>
+    <option value="">— Select a plan —</option>
+
+    <optgroup label="🚀 Special Offer">
+      <option value="Startup Package (GHS 1100)">Startup Package — GHS 1,100</option>
+    </optgroup>
+
+    <optgroup label="🌐 Website Development">
+      <option value="Starter Website (GHS 750)">Starter Website — GHS 750</option>
+      <option value="Professional Website (GHS 1800)">Professional Website — GHS 1,800</option>
+      <option value="Premium Business Website (GHS 4000+)">Premium Business Website — GHS 4,000+</option>
+    </optgroup>
+
+    <optgroup label="🛒 E-commerce Store">
+      <option value="Starter Store (GHS 699)">Starter Store — GHS 699</option>
+      <option value="Business Store (GHS 2500)">Business Store — GHS 2,500</option>
+      <option value="Premium E-commerce Store (GHS 5000+)">Premium E-commerce Store — GHS 5,000+</option>
+    </optgroup>
+
+    <optgroup label="💻 Custom Software">
+      <option value="Small Software Project (GHS 1500+)">Small Software Project — From GHS 1,500+</option>
+      <option value="Medium Software Project (GHS 4500+)">Medium Software Project — From GHS 4,500+</option>
+      <option value="Large Software Project (GHS 8500+)">Large Software Project — From GHS 8,500+</option>
+    </optgroup>
+
+    <optgroup label="👤 Portfolio Websites">
+      <option value="Basic Portfolio (GHS 450)">Basic Portfolio — GHS 450</option>
+      <option value="Professional Portfolio (GHS 900)">Professional Portfolio — GHS 900</option>
+      <option value="Premium Personal Brand Site (GHS 1800+)">Premium Personal Brand Site — GHS 1,800+</option>
+    </optgroup>
+
+    <optgroup label="🚀 Landing Pages">
+      <option value="Basic Landing Page (GHS 600)">Basic Landing Page — GHS 600</option>
+      <option value="Business Landing Page (GHS 1200)">Business Landing Page — GHS 1,200</option>
+      <option value="Premium Sales Page (GHS 2250+)">Premium Sales Page — GHS 2,250+</option>
+    </optgroup>
+
+    <optgroup label="⚽ Tournament Management">
+      <option value="Basic Tournament Package (GHS 600/tournament)">Basic Tournament — GHS 600/tournament</option>
+      <option value="Pro Tournament Package (GHS 2500/tournament)">Pro Tournament — GHS 2,500/tournament</option>
+      <option value="Premium Tournament Package (GHS 3750+)">Premium Tournament — GHS 3,750+</option>
+    </optgroup>
+
+    <optgroup label="🛠 Website Maintenance">
+      <option value="Website Care Plan (GHS 324/month)">Website Care Plan — GHS 324/month</option>
+      <option value="Business Care Plan (GHS 549/month)">Business Care Plan — GHS 549/month</option>
+    </optgroup>
+
+  </select>
+
+  <p class="field-error-msg">Please select a project type.</p>
+</div>
+
+      
+<!-- Maintenance Add-on -->
+<div class="addon-box">
+  <h3>🛠 Website Care & Maintenance</h3>
+
+  <p class="addon-desc">
+    Keep your website secure, updated, and running smoothly after launch.
+  </p>
+
+  <label class="addon-option">
+    <input
+      type="checkbox"
+      id="maintenance_free"
+      name="maintenance_free"
+      checked
+    >
+    🎁 Include 1 Month FREE Maintenance (Recommended)
+  </label>
+
+  <label class="addon-option">
+    <input
+      type="radio"
+      name="maintenance_plan"
+      value="none"
+      checked
+    >
+    No Extended Maintenance
+  </label>
+
+   
+  <label class="addon-option">
+    <input
+      type="radio"
+      name="maintenance_plan"
+      value="50"
+    >
+    Starter Store Care Plan – GHS 50/month
+  </label>
+  
+  <label class="addon-option">
+    <input
+      type="radio"
+      name="maintenance_plan"
+      value="200"
+    >
+    Website Care Plan – GHS 200/month (Most Popular)
+  </label>
+
+  <label class="addon-option">
+    <input
+      type="radio"
+      name="maintenance_plan"
+      value="499"
+    >
+    Business Care Plan – GHS 499/month 
+  </label>
+
+  <p class="addon-note">
+    💡 Maintenance plans help keep your website updated, secure, and running smoothly.
+    Visit our homepage pricing section to review the full details and choose the plan
+    that best fits your business.
+  </p>
+</div>
+
+        <!-- NAME -->
+        <div class="form-group" id="fg-fullName" style="margin-top:24px;">
+          <label>Full Name *</label>
+          <input type="text" class="form-control" id="fullName">
+          <p class="field-error-msg">Please enter your full name.</p>
+        </div>
+
+        <!-- CONTACT METHOD -->
+        <div class="form-group" id="fg-contactMethod">
+          <label>Contact Method *</label>
+          <select id="contactMethod" class="form-control" onchange="toggleContactFields()">
+            <option value="">Choose method</option>
+            <option value="whatsapp">WhatsApp</option>
+            <option value="email">Email</option>
+          </select>
+          <p class="field-error-msg">Please choose a contact method.</p>
+        </div>
+
+        <!-- WHATSAPP -->
+        <div class="form-group" id="whatsappGroup" style="display:none;">
+          <label>WhatsApp Number *</label>
+          <input type="tel" class="form-control" id="whatsapp">
+          <p class="field-error-msg">Please enter your WhatsApp number.</p>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group" id="emailGroup" style="display:none;">
+          <label>Email Address *</label>
+          <input type="email" class="form-control" id="email">
+          <p class="field-error-msg">Please enter your email address.</p>
+        </div>
+
+        
+<!-- BUDGET -->
+<div class="form-group" id="fg-budget">
+  <label for="budget">Budget *</label>
+
+  <select class="form-control" id="budget" name="budget" required>
+    <option value="">— Select your budget —</option>
+    <option value="Below GHS 500">Below GHS 500</option>
+    <option value="GHS 500 – GHS 999">GHS 500 – GHS 999</option>
+    <option value="GHS 1,000 – GHS 1,999">GHS 1,000 – GHS 1,999</option>
+    <option value="GHS 2,000 – GHS 3,999">GHS 2,000 – GHS 3,999</option>
+    <option value="GHS 4,000 – GHS 5,999">GHS 4,000 – GHS 5,999</option>
+    <option value="GHS 6,000+">GHS 6,000+</option>
+  </select>
+
+  <p class="field-error-msg">Please select a budget range.</p>
+</div>
+
+
+        <!-- DEADLINE -->
+        <div class="form-group">
+          <label>Deadline (optional)</label>
+          <input type="text" class="form-control" id="deadline" placeholder="e.g. End of July">
+        </div>
+
+        <!-- SUBMIT -->
+        <button class="btn-submit" onclick="submitForm()">Send Request →</button>
+
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">✔</div>
+        <h2>Request sent! 🎉</h2>
+        <p id="successText">We'll contact you within 24 hours.</p>
+        <a href="index">← Back</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="request-footer">
+  <div class="container">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <img src="images/Hamza Solutions LOgo.png" alt="Hamza Solutions" class="logo-icon">
+      </a>
+      <p>Building modern websites, web apps, and digital solutions with clean design and reliable code.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hamza Solutions. All rights reserved.</span>
+      <span>Designed &amp; built in-house by Hamza Solutions.</span>
+    </div>
+  </div>
+</footer>
+
+<!--
+  =========================================================
+  FIREBASE — logs every request to Firestore for the admin
+  dashboard. Runs independently of EmailJS/WhatsApp: if this
+  fails (offline, ad-blocker, etc.) the form still sends via
+  WhatsApp or Email exactly as before.
+  =========================================================
+-->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCeJ5vTukY18IPn25rgt_nxy28695Ge6KU",
+    authDomain: "hamza-solutions-21363.firebaseapp.com",
+    projectId: "hamza-solutions-21363",
+    storageBucket: "hamza-solutions-21363.firebasestorage.app",
+    messagingSenderId: "595940347579",
+    appId: "1:595940347579:web:dcacaed710ffa4ece4e39e",
+    measurementId: "G-GTK0J7XXZX"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Exposed globally so the inline form script (a plain, non-module
+  // script) can call it without needing to know anything about Firebase.
+  window.saveRequestToFirestore = async function (data) {
+    try {
+      await addDoc(collection(db, "requests"), {
+        ...data,
+        createdAt: serverTimestamp(),
+        status: "new"
+      });
+      console.log("Request logged to Firestore.");
+    } catch (err) {
+      // Never let a Firestore failure block WhatsApp/Email submission.
+      console.error("Firestore logging failed:", err);
+    }
+  };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("1I7xkBFIKKFFbq9mS");</script>
+
+<!--
+  =========================================================
+  FORM LOGIC — formerly request.js, inlined here so the page
+  is fully self-contained in a single file.
+  =========================================================
+-->
+<script>
+const ADMIN_PHONE = "233554890113";
+
+// =========================
+// FIELD ERROR HIGHLIGHTING
+// =========================
+function markFieldError(groupId) {
+  const group = document.getElementById(groupId);
+  if (!group) return;
+  group.classList.add("has-error");
+  group.querySelector(".form-control")?.classList.add("field-error");
+}
+
+function clearFieldError(groupId) {
+  const group = document.getElementById(groupId);
+  if (!group) return;
+  group.classList.remove("has-error");
+  group.querySelector(".form-control")?.classList.remove("field-error");
+}
+
+function clearFieldErrors() {
+  document.querySelectorAll(".form-group.has-error").forEach(group => {
+    group.classList.remove("has-error");
+    group.querySelector(".form-control")?.classList.remove("field-error");
+  });
+}
+
+// Clear a field's red state the moment the person starts fixing it,
+// rather than making them resubmit to find out it's okay now.
+[
+  ["fg-projectType", "projectType", "change"],
+  ["fg-fullName", "fullName", "input"],
+  ["fg-contactMethod", "contactMethod", "change"],
+  ["whatsappGroup", "whatsapp", "input"],
+  ["emailGroup", "email", "input"],
+  ["fg-budget", "budget", "change"],
+].forEach(([groupId, fieldId, evt]) => {
+  document.getElementById(fieldId)?.addEventListener(evt, () => clearFieldError(groupId));
+});
+
+function submitForm() {
+
+  const plan     = document.getElementById("projectType").value;
+  const name     = document.getElementById("fullName").value.trim();
+  const method   = document.getElementById("contactMethod").value;
+  const whatsapp = document.getElementById("whatsapp").value.trim();
+  const email    = document.getElementById("email").value.trim();
+  const budget   = document.getElementById("budget").value;
+  const deadline = document.getElementById("deadline")?.value.trim() || "";
+
+  // =========================
+  // MAINTENANCE ADD-ON
+  // =========================
+  const maintenanceFree = document.getElementById("maintenance_free")?.checked;
+  const maintenancePlan = document.querySelector('input[name="maintenance_plan"]:checked')?.value || "none";
+
+  let maintenanceText = "";
+  if (maintenancePlan === "15") {
+    maintenanceText = "Website Care Plan ($15/month)";
+  } else if (maintenancePlan === "30") {
+    maintenanceText = "Business Care Plan ($30/month)";
+  } else {
+    maintenanceText = "No extended maintenance";
+  }
+  if (maintenanceFree) {
+    maintenanceText = "1 Month FREE Maintenance included + " + maintenanceText;
+  }
+
+  // =========================
+  // VALIDATION — highlights each missing field in red instead of
+  // a single generic alert, so the person can see exactly what's missing.
+  // =========================
+  clearFieldErrors();
+
+  const missing = [];
+  if (!plan)   missing.push("fg-projectType");
+  if (!name)   missing.push("fg-fullName");
+  if (!method) missing.push("fg-contactMethod");
+  if (!budget) missing.push("fg-budget");
+  if (method === "whatsapp" && !whatsapp) missing.push("whatsappGroup");
+  if (method === "email" && !email)       missing.push("emailGroup");
+
+  if (missing.length) {
+    missing.forEach(id => markFieldError(id));
+    // Scroll to and focus the first missing field so it's obvious
+    // even if some errors are further down the form, off-screen.
+    const firstGroup = document.getElementById(missing[0]);
+    firstGroup.scrollIntoView({ behavior: "smooth", block: "center" });
+    firstGroup.querySelector("input, select")?.focus();
+    return;
+  }
+
+  // =========================
+  // LOG TO FIRESTORE (admin dashboard)
+  // Fire-and-forget: never blocks or breaks WhatsApp/Email below.
+  // =========================
+  if (typeof window.saveRequestToFirestore === "function") {
+    const message =
+`Contact method: ${method === "whatsapp" ? "WhatsApp (" + whatsapp + ")" : "Email"}
+Budget: ${budget}
+Maintenance: ${maintenanceText}
+Deadline: ${deadline || "Not specified"}`;
+
+    window.saveRequestToFirestore({
+      plan,
+      name,
+      email: email || "",
+      method,
+      whatsapp: whatsapp || "",
+      budget,
+      deadline: deadline || "Not specified",
+      maintenance: maintenanceText,
+      message
+    });
+  } else {
+    console.warn("Firestore logging unavailable — continuing with WhatsApp/Email only.");
+  }
+
+  // =========================
+  // WHATSAPP FLOW
+  // =========================
+  if (method === "whatsapp") {
+    if (!whatsapp) {
+      alert("Please enter your WhatsApp number.");
+      return;
+    }
+
+    const msg =
+`🚀 NEW PROJECT REQUEST
+
+👤 Name: ${name}
+📦 Project: ${plan}
+💰 Budget: ${budget}
+🛠 Maintenance: ${maintenanceText}
+⏳ Deadline: ${deadline || "Not specified"}
+
+📱 WhatsApp: ${whatsapp}`;
+
+    const url = `https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank");
+    showSuccess("whatsapp");
+    return;
+  }
+
+  // =========================
+  // EMAIL FLOW (EMAILJS)
+  // =========================
+  if (method === "email") {
+    if (!email) {
+      alert("Please enter your email address.");
+      return;
+    }
+
+    emailjs.send("service_rp4ryhq", "template_axrhigs", {
+      from_name:   name,
+      reply_to:    email,
+      plan:        plan,
+      budget:      budget,
+      deadline:    deadline || "Not specified",
+      maintenance: maintenanceText
+    })
+    .then(() => {
+      showSuccess("email");
+    })
+    .catch((error) => {
+      console.error("EmailJS Error:", error);
+      alert("Failed to send request. Please try again.");
+    });
+
+    return;
+  }
+
+  showSuccess("default");
+}
+
+// =========================
+// SUCCESS SCREEN
+// =========================
+function showSuccess(type) {
+  document.getElementById("formScreen").style.display    = "none";
+  document.getElementById("successScreen").style.display = "block";
+
+  const successText = document.getElementById("successText");
+
+  if (type === "whatsapp") {
+    successText.textContent = "We've received your request. We will contact you on WhatsApp within 24 hours.";
+  } else if (type === "email") {
+    successText.textContent = "We've received your request. We will contact you via Email within 24 hours.";
+  } else {
+    successText.textContent = "We've received your request.";
+  }
+}
+
+// =========================
+// CONTACT METHOD TOGGLE
+// =========================
+function toggleContactFields() {
+  const method       = document.getElementById("contactMethod").value;
+  const whatsappGroup = document.getElementById("whatsappGroup");
+  const emailGroup    = document.getElementById("emailGroup");
+
+  if (!whatsappGroup || !emailGroup) return;
+
+  whatsappGroup.style.display = method === "whatsapp" ? "block" : "none";
+  emailGroup.style.display    = method === "email"    ? "block" : "none";
+}
+
+// =========================
+// PRE-SELECT PLAN FROM ?plan= URL PARAMETER
+// Every "Get started" button on the homepage pricing section links here
+// with a ?plan=<slug> (and a matching &label=... for reference). This maps
+// each slug to the exact <option value="..."> in the dropdown above, so
+// the plan a visitor clicked is already selected when they arrive instead
+// of forcing them to find and reselect it manually.
+// =========================
+const PLAN_SLUG_TO_OPTION = {
+  "startup-package":            "Startup Package ($75)",
+  "starter-website":            "Starter Website ($50)",
+  "professional-website":       "Professional Website ($120)",
+  "premium-business-website":   "Premium Business Website ($270)",
+  "starter-store":              "Starter Store ($80)",
+  "business-store":             "Business Store ($150)",
+  "premium-ecommerce":          "Premium Ecommerce Store ($300)",
+  "small-software":             "Small Software Project ($100+)",
+  "medium-software":            "Medium Software Project ($300+)",
+  "large-software":             "Large Software Project ($550+)",
+  "basic-portfolio":            "Basic Portfolio ($30)",
+  "professional-portfolio":     "Professional Portfolio ($60)",
+  "premium-portfolio":          "Premium Personal Brand Site ($120)",
+  "basic-landing":              "Basic Landing Page ($40)",
+  "business-landing":           "Business Landing Page ($80)",
+  "premium-landing":            "Premium Sales Page ($150)",
+  "basic-tournament":           "Basic Tournament Package ($40/tournament)",
+  "pro-tournament":             "Pro Tournament Package ($60/tournament)",
+  "premium-tournament":         "Premium Tournament Package ($250+)",
+};
+
+(function preselectPlanFromUrl(){
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get("plan");
+  if (!slug) return;
+
+  const optionValue = PLAN_SLUG_TO_OPTION[slug];
+  const select = document.getElementById("projectType");
+  if (!select) return;
+
+  if (optionValue) {
+    select.value = optionValue;
+  } else {
+    // Unknown slug (e.g. a future homepage plan not yet added above) —
+    // fall back to the human-readable &label= so the visitor still lands
+    // on something recognizable instead of a silently blank dropdown.
+    const label = params.get("label");
+    if (label) {
+      const match = Array.from(select.options).find(o => o.value === label);
+      if (match) select.value = label;
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
